@@ -1,0 +1,2781 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VeraImporT — каталог косметики</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23ff7a00'/%3E%3Ctext x='50' y='72' text-anchor='middle' font-family='Inter' font-weight='800' font-size='58' fill='white'%3EV%3C/text%3E%3C/svg%3E" />
+
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #1a1a1a;
+  background: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: 0; background: none; color: inherit; padding: 0; }
+ul, ol { list-style: none; padding: 0; margin: 0; }
+input, textarea, select { font-family: inherit; font-size: 14px; outline: none; }
+h1, h2, h3, h4 { margin: 0; font-weight: 700; letter-spacing: -.01em; color: #1a1a1a; }
+p { margin: 0; }
+
+:root {
+  --primary: #ff7a00;
+  --primary-hover: #ed6c00;
+  --primary-light: #fff4ea;
+  --orange-soft: #ffe7cf;
+  --bg: #ffffff;
+  --bg-grey: #f5f5f7;
+  --white: #ffffff;
+  --text: #1a1a1a;
+  --text-muted: #6e6e73;
+  --text-faint: #a1a1a6;
+  --line: #ececef;
+  --danger: #ee2222;
+  --success: #00a854;
+  --warning: #ffc700;
+  --radius: 14px;
+  --t: .18s ease;
+}
+
+.container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+/* TOPBAR */
+.topbar {
+  background: var(--white);
+  font-size: 13px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.topbar__inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.topbar__left, .topbar__right { display: flex; align-items: center; gap: 22px; }
+.topbar__right a { color: var(--text); transition: color var(--t); }
+.topbar__right a:hover { color: var(--primary); }
+.topbar__location {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--text); font-weight: 500; transition: color var(--t);
+}
+.topbar__location:hover { color: var(--primary); }
+.topbar__location svg:first-child { color: var(--text-muted); }
+
+.lang { position: relative; }
+.lang__btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; color: var(--text); font-weight: 500;
+  transition: color var(--t);
+}
+.lang__btn:hover { color: var(--primary); }
+.lang__flag { font-size: 14px; line-height: 1; }
+.lang__menu {
+  position: absolute; top: calc(100% + 8px); right: 0;
+  background: var(--white); border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.12);
+  min-width: 160px; padding: 6px;
+  opacity: 0; visibility: hidden; transform: translateY(-4px);
+  transition: all var(--t); z-index: 60;
+}
+.lang.is-open .lang__menu { opacity: 1; visibility: visible; transform: translateY(0); }
+.lang__menu button {
+  display: flex; align-items: center; gap: 8px;
+  width: 100%; text-align: left; padding: 10px 14px;
+  border-radius: 8px; font-size: 13px;
+  transition: all var(--t);
+}
+.lang__menu button:hover { background: var(--bg-grey); }
+
+/* HEADER */
+.header {
+  background: var(--white); position: sticky; top: 0; z-index: 40;
+  border-bottom: 1px solid var(--line);
+}
+.header__inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 18px 0;
+}
+.logo { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.logo__mark {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: var(--primary); color: var(--white);
+  display: grid; place-items: center;
+  font-weight: 800; font-size: 21px;
+}
+.logo__text {
+  font-weight: 800; font-size: 22px; color: var(--text);
+  letter-spacing: -.02em; line-height: 1;
+}
+.logo__text em {
+  color: var(--primary); font-weight: 800; font-style: normal;
+}
+
+.header__actions { display: flex; align-items: center; gap: 8px; }
+
+/* SEARCH */
+.search {
+  flex: 1;
+  max-width: 640px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--bg-grey);
+  border-radius: 999px;
+  padding: 0 6px 0 18px;
+  height: 48px;
+  transition: box-shadow var(--t), background var(--t);
+}
+.search:focus-within {
+  background: var(--white);
+  box-shadow: 0 0 0 2px var(--primary);
+}
+.search__icon { color: var(--text-muted); flex-shrink: 0; }
+.search input {
+  flex: 1;
+  height: 100%;
+  background: transparent;
+  border: 0;
+  padding: 0 12px;
+  color: var(--text);
+  font-size: 14px;
+}
+.search input::placeholder { color: var(--text-muted); }
+.search__clear {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+  transition: all var(--t);
+  flex-shrink: 0;
+}
+.search__clear:hover { background: var(--white); color: var(--text); }
+.search:focus-within .search__clear:hover { background: var(--bg-grey); }
+.icon-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 18px; font-size: 14px;
+  color: var(--text); font-weight: 500;
+  border-radius: 999px; background: var(--bg-grey);
+  transition: all var(--t); white-space: nowrap;
+}
+.icon-btn:hover { background: var(--orange-soft); color: var(--primary); }
+.icon-btn svg { width: 20px; height: 20px; }
+.icon-btn__count {
+  display: inline-grid; place-items: center;
+  min-width: 22px; height: 22px; padding: 0 6px;
+  border-radius: 11px; background: var(--primary); color: var(--white);
+  font-size: 12px; font-weight: 700;
+  transition: transform .25s cubic-bezier(.5,-.5,.5,1.5);
+}
+.cart-btn.bump .icon-btn__count { transform: scale(1.3); }
+
+.icon-btn--user { background: var(--orange-soft); color: var(--primary); }
+.icon-btn--user .user-avatar {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--primary); color: var(--white);
+  display: grid; place-items: center;
+  font-size: 12px; font-weight: 700;
+}
+
+/* HERO HEADING */
+.hero { padding: 60px 0 30px; text-align: center; }
+.hero h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 800; margin-bottom: 14px; letter-spacing: -.02em;
+}
+.hero h1 em {
+  background: var(--primary); color: var(--white);
+  padding: 0 14px; border-radius: 12px;
+  font-style: normal; display: inline-block;
+}
+.hero p { color: var(--text-muted); font-size: 16px; max-width: 540px; margin: 0 auto; }
+
+/* CATEGORY PILLS */
+.cats { padding: 30px 0 80px; }
+.cats__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.cat-pill {
+  display: flex; align-items: center; gap: 18px;
+  padding: 24px 28px; background: var(--bg-grey);
+  border: 2px solid transparent; border-radius: 999px;
+  font-weight: 600; font-size: 16px; color: var(--text);
+  transition: all var(--t); text-align: left; cursor: pointer;
+}
+.cat-pill:hover {
+  background: var(--orange-soft); border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255,122,0,.12);
+}
+.cat-pill.active {
+  background: var(--primary); color: var(--white); border-color: var(--primary);
+}
+.cat-pill.active .cat-pill__icon { background: rgba(255,255,255,.25); }
+.cat-pill.active .cat-pill__count { color: rgba(255,255,255,.8); }
+.cat-pill__icon {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--white); display: grid; place-items: center;
+  font-size: 24px; flex-shrink: 0; transition: background var(--t);
+}
+.cat-pill__body { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.cat-pill__count { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+.cat-pill__arrow {
+  margin-left: auto; opacity: 0; transform: translateX(-6px);
+  transition: all var(--t);
+}
+.cat-pill:hover .cat-pill__arrow,
+.cat-pill.active .cat-pill__arrow { opacity: 1; transform: translateX(0); }
+
+/* CATALOG */
+.catalog { padding: 30px 0 80px; background: var(--bg-grey); display: none; }
+.catalog.is-visible { display: block; }
+.catalog__head {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 24px; gap: 16px; flex-wrap: wrap;
+}
+.catalog__head h2 { font-size: 28px; font-weight: 700; }
+.catalog__sort select {
+  padding: 10px 36px 10px 16px;
+  border-radius: 10px; border: 1px solid var(--line);
+  background: var(--white); color: var(--text); font-weight: 500;
+  cursor: pointer; appearance: none; -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%231a1a1a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center;
+  transition: border-color var(--t);
+}
+.catalog__sort select:hover { border-color: var(--primary); }
+.catalog__back {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--text-muted); font-size: 14px;
+  margin-bottom: 14px; cursor: pointer;
+  transition: color var(--t);
+}
+.catalog__back:hover { color: var(--primary); }
+
+/* PRODUCT GRID */
+.product-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+}
+.product {
+  background: var(--white); border-radius: var(--radius);
+  overflow: hidden; transition: all var(--t);
+  display: flex; flex-direction: column;
+  position: relative; padding: 10px;
+}
+.product:hover { box-shadow: 0 8px 20px rgba(0,0,0,.08); }
+.product__image {
+  aspect-ratio: 1; background: var(--bg-grey);
+  position: relative; overflow: hidden; border-radius: 10px;
+}
+.product__image img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .4s ease;
+}
+.product:hover .product__image img { transform: scale(1.04); }
+.product__badge {
+  position: absolute; top: 10px; left: 10px;
+  display: flex; flex-direction: column; gap: 4px; z-index: 1;
+}
+.product__badge span {
+  display: inline-block; font-size: 11px; font-weight: 700;
+  padding: 4px 8px; border-radius: 6px; color: var(--white);
+}
+.product__badge .badge-sale { background: var(--danger); }
+.product__badge .badge-new { background: var(--primary); }
+.product__badge .badge-hit { background: var(--warning); color: var(--text); }
+.product__badge .badge-seller { background: #5856d6; }
+.product__fav {
+  position: absolute; top: 8px; right: 8px;
+  width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(255,255,255,.92);
+  display: grid; place-items: center; color: var(--text);
+  transition: all var(--t); z-index: 1;
+}
+.product__fav:hover { color: var(--danger); }
+.product__fav.is-active { color: var(--danger); }
+.product__fav.is-active svg { fill: var(--danger); }
+.product__body {
+  padding: 12px 6px 4px;
+  display: flex; flex-direction: column; gap: 4px; flex: 1;
+}
+.product__price-row {
+  display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap;
+}
+.product__price { font-size: 18px; font-weight: 800; color: var(--text); }
+.product__old-price {
+  font-size: 12px; color: var(--text-faint); text-decoration: line-through;
+}
+.product__installment { font-size: 12px; color: var(--text-muted); }
+.product__installment strong { color: var(--text); font-weight: 600; }
+.product__title {
+  font-size: 13px; font-weight: 400; color: var(--text);
+  line-height: 1.35; margin: 4px 0 2px;
+  display: -webkit-box; -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical; overflow: hidden;
+}
+.product__rating {
+  display: flex; align-items: center; gap: 4px;
+  font-size: 12px; color: var(--text-muted); margin-bottom: 6px;
+}
+.product__rating-star { color: var(--warning); }
+.product__add {
+  margin-top: auto; padding: 10px 14px;
+  background: var(--bg-grey); color: var(--text);
+  border-radius: 10px; font-size: 13px; font-weight: 600;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  transition: all var(--t);
+}
+.product__add:hover { background: var(--primary); color: var(--white); }
+.product__add.is-in-cart { background: var(--orange-soft); color: var(--primary); }
+.catalog__empty {
+  background: var(--white); border-radius: var(--radius);
+  padding: 80px 20px; text-align: center; color: var(--text-muted);
+}
+
+/* BUTTONS */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; padding: 14px 26px; border-radius: 999px;
+  font-weight: 600; font-size: 14px;
+  transition: all var(--t); cursor: pointer; border: 0;
+}
+.btn--primary { background: var(--primary); color: var(--white); }
+.btn--primary:hover { background: var(--primary-hover); }
+.btn--ghost { background: var(--bg-grey); color: var(--text); }
+.btn--ghost:hover { background: var(--orange-soft); color: var(--primary); }
+.btn--danger { background: transparent; color: var(--danger); border: 1px solid var(--line); }
+.btn--danger:hover { background: var(--danger); color: var(--white); border-color: var(--danger); }
+.btn--block { width: 100%; }
+.btn--sm { padding: 10px 18px; font-size: 13px; }
+
+/* FOOTER */
+.footer {
+  background: var(--text); color: rgba(255,255,255,.7);
+  padding: 32px 0; font-size: 13px;
+}
+.footer__inner {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 16px;
+}
+.footer a { color: rgba(255,255,255,.7); transition: color var(--t); }
+.footer a:hover { color: var(--primary); }
+.footer__links { display: flex; gap: 24px; flex-wrap: wrap; }
+
+/* DRAWER */
+.drawer { position: fixed; inset: 0; z-index: 100; visibility: hidden; pointer-events: none; }
+.drawer.is-open { visibility: visible; pointer-events: auto; }
+.drawer__overlay {
+  position: absolute; inset: 0; background: rgba(0,0,0,.35);
+  opacity: 0; transition: opacity var(--t);
+}
+.drawer.is-open .drawer__overlay { opacity: 1; }
+.drawer__panel {
+  position: absolute; top: 0; right: 0;
+  width: 460px; max-width: 100%; height: 100%;
+  background: var(--white); display: flex; flex-direction: column;
+  transform: translateX(100%);
+  transition: transform .3s cubic-bezier(.4,0,.2,1);
+}
+.drawer.is-open .drawer__panel { transform: translateX(0); }
+.drawer__head {
+  padding: 20px 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; border-bottom: 1px solid var(--line);
+}
+.drawer__head h3 { font-size: 20px; }
+.drawer__back {
+  width: 32px; height: 32px; border-radius: 8px;
+  display: grid; place-items: center; color: var(--text-muted);
+  transition: all var(--t); flex-shrink: 0;
+}
+.drawer__back:hover { background: var(--bg-grey); color: var(--text); }
+.drawer__close {
+  width: 36px; height: 36px; border-radius: 8px;
+  display: grid; place-items: center; color: var(--text-muted);
+  transition: all var(--t);
+}
+.drawer__close:hover { background: var(--bg-grey); color: var(--text); }
+.drawer__body { flex: 1; overflow-y: auto; padding: 16px 24px; }
+.drawer__foot {
+  padding: 20px 24px; border-top: 1px solid var(--line);
+}
+
+/* AUTH */
+.auth-tabs {
+  display: flex; background: var(--bg-grey); padding: 4px;
+  border-radius: 12px; margin-bottom: 18px;
+}
+.auth-tab {
+  flex: 1; padding: 10px; text-align: center;
+  border-radius: 8px; font-weight: 600; font-size: 14px;
+  color: var(--text-muted); transition: all var(--t);
+}
+.auth-tab.active { background: var(--white); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,.05); }
+.auth-form { display: grid; gap: 12px; }
+.auth-form label { display: grid; gap: 6px; }
+.auth-form label span {
+  font-size: 12px; color: var(--text-muted); font-weight: 500;
+}
+.auth-form input {
+  padding: 12px 14px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--white);
+  transition: border-color var(--t);
+}
+.auth-form input:focus { border-color: var(--primary); }
+.auth-error {
+  font-size: 13px; color: var(--danger);
+  background: #ffeded; padding: 8px 12px; border-radius: 8px;
+  display: none;
+}
+.auth-error.show { display: block; }
+
+/* USER PANEL */
+.user-card {
+  display: flex; align-items: center; gap: 14px;
+  padding: 18px; background: var(--bg-grey); border-radius: 14px;
+  margin-bottom: 16px;
+}
+.user-card__avatar {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--primary); color: var(--white);
+  display: grid; place-items: center;
+  font-size: 22px; font-weight: 700; flex-shrink: 0;
+}
+.user-card__info { min-width: 0; }
+.user-card__name { font-size: 16px; font-weight: 700; }
+.user-card__email {
+  font-size: 13px; color: var(--text-muted);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.user-card__badge {
+  display: inline-block; margin-top: 4px;
+  padding: 2px 8px; background: var(--primary);
+  color: var(--white); border-radius: 6px;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: .04em; text-transform: uppercase;
+}
+
+.menu-list { display: flex; flex-direction: column; gap: 4px; }
+.menu-list button, .menu-list a {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px; border-radius: 12px;
+  color: var(--text); font-size: 14px; font-weight: 500;
+  transition: background var(--t);
+  text-align: left; width: 100%; cursor: pointer;
+}
+.menu-list button:hover, .menu-list a:hover { background: var(--bg-grey); }
+.menu-list svg { color: var(--text-muted); width: 20px; height: 20px; flex-shrink: 0; }
+.menu-list .menu-badge {
+  margin-left: auto;
+  background: var(--orange-soft); color: var(--primary);
+  font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 8px;
+}
+.menu-divider { height: 1px; background: var(--line); margin: 8px 8px; }
+
+.section-title {
+  font-size: 12px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .08em;
+  color: var(--text-muted); margin: 18px 16px 8px;
+}
+
+/* PROFILE / SETTINGS */
+.profile-form { display: grid; gap: 12px; }
+
+/* ORDERS LIST */
+.order-card {
+  background: var(--bg-grey); border-radius: 12px;
+  padding: 14px 16px; margin-bottom: 10px;
+}
+.order-card__head {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 8px;
+}
+.order-card__id { font-weight: 700; font-size: 14px; }
+.order-card__date { font-size: 12px; color: var(--text-muted); }
+.order-card__status {
+  display: inline-block; padding: 2px 8px;
+  background: var(--orange-soft); color: var(--primary);
+  border-radius: 6px; font-size: 11px; font-weight: 700;
+  margin-top: 6px;
+}
+.order-card__status--cancelled { background: #ffeded; color: var(--danger); }
+.order-card.is-cancelled { opacity: .65; }
+.order-card.is-cancelled .order-card__total strong { text-decoration: line-through; color: var(--text-muted); }
+.order-card__cancel {
+  margin-top: 10px;
+  width: 100%;
+  padding: 9px 12px;
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all var(--t);
+}
+.order-card__cancel:hover { background: var(--danger); color: var(--white); border-color: var(--danger); }
+.order-card__items { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+.order-card__total {
+  display: flex; justify-content: space-between;
+  padding-top: 8px; border-top: 1px solid var(--line);
+  font-weight: 700;
+}
+
+/* SELLER FORM */
+.seller-form { display: grid; gap: 12px; }
+.seller-form label { display: grid; gap: 6px; }
+.seller-form label span {
+  font-size: 12px; color: var(--text-muted); font-weight: 500;
+}
+.seller-form input, .seller-form textarea, .seller-form select {
+  padding: 12px 14px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--white);
+  transition: border-color var(--t); resize: vertical;
+}
+.seller-form input:focus, .seller-form textarea:focus, .seller-form select:focus { border-color: var(--primary); }
+
+.seller-info-card {
+  background: linear-gradient(135deg, var(--primary) 0%, #ffa550 100%);
+  color: var(--white); padding: 18px 20px;
+  border-radius: 14px; margin-bottom: 16px;
+}
+.seller-info-card h4 { color: var(--white); font-size: 16px; margin-bottom: 4px; }
+.seller-info-card p { font-size: 13px; opacity: .92; }
+.seller-stats {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 8px; margin-top: 12px;
+}
+.seller-stat {
+  background: rgba(255,255,255,.18); border-radius: 8px;
+  padding: 8px 10px;
+}
+.seller-stat strong { display: block; font-size: 20px; font-weight: 800; color: var(--white); }
+.seller-stat span { font-size: 11px; opacity: .85; }
+
+.seller-prod {
+  display: grid; grid-template-columns: 56px 1fr auto;
+  gap: 12px; padding: 12px;
+  background: var(--bg-grey); border-radius: 12px;
+  margin-bottom: 8px; align-items: center;
+}
+.seller-prod__img {
+  width: 56px; height: 56px; border-radius: 8px;
+  object-fit: cover; background: var(--white);
+}
+.seller-prod__body { min-width: 0; }
+.seller-prod__title {
+  font-size: 13px; font-weight: 600;
+  display: -webkit-box; -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical; overflow: hidden;
+}
+.seller-prod__price { font-size: 13px; font-weight: 700; color: var(--primary); margin-top: 2px; }
+.seller-prod__del {
+  width: 32px; height: 32px; border-radius: 8px;
+  display: grid; place-items: center; color: var(--text-muted);
+  transition: all var(--t);
+}
+.seller-prod__del:hover { background: var(--danger); color: var(--white); }
+
+/* CONTRACT */
+.contract-hero {
+  background: linear-gradient(135deg, var(--primary) 0%, #ffa550 100%);
+  color: var(--white); padding: 22px 22px;
+  border-radius: 16px; margin-bottom: 18px;
+}
+.contract-hero h4 {
+  color: var(--white); font-size: 17px; margin-bottom: 4px;
+}
+.contract-hero p { font-size: 13px; opacity: .92; }
+
+.contract-terms { display: grid; gap: 10px; margin-bottom: 18px; }
+.contract-term {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 14px; align-items: center;
+  padding: 14px 16px;
+  background: var(--bg-grey); border-radius: 12px;
+}
+.contract-term__icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: var(--orange-soft); color: var(--primary);
+  display: grid; place-items: center;
+}
+.contract-term__icon svg { width: 22px; height: 22px; }
+.contract-term__body { min-width: 0; }
+.contract-term__title { font-size: 13px; font-weight: 600; color: var(--text); }
+.contract-term__desc { font-size: 12px; color: var(--text-muted); }
+.contract-term__value {
+  font-size: 16px; font-weight: 800; color: var(--primary);
+  white-space: nowrap;
+}
+
+.contract-tg {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 18px; background: #229ED9;
+  color: var(--white); border-radius: 12px;
+  font-weight: 600; font-size: 14px;
+  transition: background var(--t);
+  text-decoration: none; margin-bottom: 14px;
+}
+.contract-tg:hover { background: #1c8bc1; }
+.contract-tg svg { flex-shrink: 0; }
+.contract-tg__sub { font-size: 11px; opacity: .85; font-weight: 400; }
+
+.contract-accept {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 14px 16px; background: var(--bg-grey);
+  border-radius: 12px; cursor: pointer;
+  margin-bottom: 12px; font-size: 13px;
+  line-height: 1.45;
+}
+.contract-accept input { margin-top: 2px; accent-color: var(--primary); }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+
+/* CART */
+.cart-empty {
+  text-align: center; padding: 60px 0;
+  color: var(--text-muted);
+}
+.cart-items { display: flex; flex-direction: column; gap: 12px; }
+.cart-item {
+  display: grid; grid-template-columns: 64px 1fr auto;
+  gap: 12px; padding: 12px;
+  background: var(--bg-grey); border-radius: 12px;
+  align-items: center;
+}
+.cart-item__img {
+  width: 64px; height: 64px; border-radius: 8px;
+  object-fit: cover; background: var(--white);
+}
+.cart-item__body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.cart-item__title {
+  font-size: 13px; font-weight: 500;
+  display: -webkit-box; -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical; overflow: hidden;
+}
+.cart-item__price { font-size: 14px; font-weight: 700; }
+.cart-item__qty {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--white); border-radius: 8px; padding: 2px;
+  width: fit-content;
+}
+.cart-item__qty button {
+  width: 26px; height: 26px; border-radius: 6px;
+  display: grid; place-items: center;
+  font-size: 14px; color: var(--text-muted);
+  transition: all var(--t);
+}
+.cart-item__qty button:hover { background: var(--primary); color: var(--white); }
+.cart-item__qty span { font-size: 13px; font-weight: 600; min-width: 18px; text-align: center; }
+.cart-item__remove {
+  align-self: flex-start; color: var(--text-muted); padding: 4px;
+}
+.cart-item__remove:hover { color: var(--danger); }
+.cart-total {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 14px;
+}
+.cart-total span { color: var(--text-muted); font-size: 13px; }
+.cart-total strong { font-size: 22px; font-weight: 800; }
+
+/* MODAL */
+.modal {
+  position: fixed; inset: 0; z-index: 110;
+  display: grid; place-items: center; padding: 20px;
+  visibility: hidden; pointer-events: none; opacity: 0;
+  transition: opacity var(--t), visibility 0s linear var(--t);
+}
+.modal.is-open {
+  visibility: visible; pointer-events: auto;
+  opacity: 1; transition-delay: 0s;
+}
+.modal__overlay { position: absolute; inset: 0; background: rgba(0,0,0,.45); }
+.modal__dialog {
+  position: relative; background: var(--white); border-radius: 16px;
+  padding: 32px 36px; max-width: 540px; width: 100%;
+  max-height: 92vh; overflow-y: auto;
+  transform: scale(.97) translateY(8px);
+  transition: transform .25s cubic-bezier(.2,.8,.2,1);
+  box-shadow: 0 24px 60px rgba(0,0,0,.2);
+}
+.modal.is-open .modal__dialog { transform: scale(1) translateY(0); }
+.modal__dialog--narrow { max-width: 420px; text-align: center; padding: 40px 32px; }
+.modal__dialog h2 { font-size: 22px; margin-bottom: 6px; }
+.modal__sub { color: var(--text-muted); margin-bottom: 22px; font-size: 14px; }
+.modal__close {
+  position: absolute; top: 12px; right: 12px;
+  width: 36px; height: 36px; border-radius: 8px;
+  display: grid; place-items: center; color: var(--text-muted);
+  transition: all var(--t);
+}
+.modal__close:hover { background: var(--bg-grey); color: var(--text); }
+
+.checkout-form { display: grid; gap: 12px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.checkout-form label { display: grid; gap: 6px; }
+.checkout-form label span {
+  font-size: 12px; color: var(--text-muted); font-weight: 500;
+}
+.checkout-form input, .checkout-form textarea {
+  padding: 11px 14px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--white);
+  transition: border-color var(--t); resize: vertical;
+}
+.checkout-form input:focus, .checkout-form textarea:focus { border-color: var(--primary); }
+.pay-methods {
+  border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px;
+}
+.pay-methods legend { font-size: 12px; color: var(--text-muted); padding: 0 6px; }
+.pay { display: flex; align-items: center; gap: 10px; padding: 6px 0; cursor: pointer; font-size: 13px; }
+.pay input[type="radio"] { accent-color: var(--primary); }
+.order-summary {
+  background: var(--bg-grey); padding: 14px 18px;
+  border-radius: 10px; margin-top: 4px;
+}
+.order-summary h4 {
+  font-size: 12px; text-transform: uppercase; letter-spacing: .08em;
+  color: var(--text-muted); margin-bottom: 10px; font-weight: 600;
+}
+.order-summary ul { display: grid; gap: 6px; margin-bottom: 12px; }
+.order-summary li {
+  display: flex; justify-content: space-between; gap: 12px; font-size: 13px;
+}
+.order-summary__total {
+  display: flex; justify-content: space-between;
+  padding-top: 12px; border-top: 1px solid var(--line);
+  font-weight: 700;
+}
+.order-summary__total strong { font-size: 16px; }
+.form-note { font-size: 11px; color: var(--text-muted); text-align: center; }
+
+.success__icon {
+  color: var(--success); margin: 0 auto 14px;
+  display: grid; place-items: center;
+  width: 64px; height: 64px; border-radius: 50%; background: #e8fff0;
+}
+.success__id { color: var(--text-muted); margin-top: 12px; font-size: 13px; }
+.success__id strong { color: var(--text); }
+
+/* TOAST */
+.toast {
+  position: fixed; bottom: 24px; left: 50%;
+  transform: translateX(-50%) translateY(40px);
+  background: var(--text); color: var(--white);
+  padding: 12px 20px; border-radius: 10px;
+  font-size: 13px; box-shadow: 0 8px 24px rgba(0,0,0,.2);
+  opacity: 0; pointer-events: none;
+  transition: all var(--t); z-index: 200;
+}
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+.toast--success { background: var(--success); }
+.toast--error { background: var(--danger); }
+
+/* RESPONSIVE */
+@media (max-width: 980px) {
+  .cats__grid { grid-template-columns: repeat(2, 1fr); }
+  .product-grid { grid-template-columns: repeat(3, 1fr); }
+  .icon-btn { padding: 10px 14px; }
+  .icon-btn span:not(.icon-btn__count):not(.user-avatar) { display: none; }
+  .topbar__right a { display: none; }
+  .header__inner { flex-wrap: wrap; gap: 12px; }
+  .search { order: 3; flex-basis: 100%; max-width: none; height: 44px; }
+}
+@media (max-width: 640px) {
+  .cats__grid { grid-template-columns: 1fr; }
+  .cat-pill { padding: 18px 22px; font-size: 15px; }
+  .cat-pill__icon { width: 44px; height: 44px; font-size: 22px; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero { padding: 36px 0 20px; }
+  .modal__dialog { padding: 24px 20px; }
+  .form-row { grid-template-columns: 1fr; }
+  .drawer__panel { width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="container topbar__inner">
+    <div class="topbar__left">
+      <button class="topbar__location">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span data-i18n="top.city">Ташкент</span>
+        <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="topbar__right">
+      <a href="#" data-i18n="top.help">Помощь</a>
+      <a href="#" data-i18n="top.delivery">Доставка</a>
+      <div class="lang">
+        <button class="lang__btn" id="langBtn" aria-haspopup="true">
+          <span class="lang__flag" id="langFlag">🇷🇺</span>
+          <span id="langCurrent">Русский</span>
+          <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <ul class="lang__menu" id="langMenu" role="menu">
+          <li><button data-lang="ru">🇷🇺 Русский</button></li>
+          <li><button data-lang="uz">🇺🇿 O'zbekcha</button></li>
+          <li><button data-lang="en">🇬🇧 English</button></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="container header__inner">
+    <a href="#" class="logo" onclick="goHome(); return false;">
+      <span class="logo__mark">V</span>
+      <span class="logo__text">Vera<em>ImporT</em></span>
+    </a>
+
+    <form class="search" id="searchForm" role="search">
+      <svg class="search__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="searchInput" placeholder="Найти товары" data-i18n-placeholder="search.ph" autocomplete="off" />
+      <button type="button" class="search__clear" id="searchClear" aria-label="Clear" hidden>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </form>
+
+    <div class="header__actions" id="headerActions">
+      <button class="icon-btn" id="accountBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span id="accountBtnLabel" data-i18n="header.account">Войти</span>
+      </button>
+      <button class="icon-btn cart-btn" id="cartBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.5"/><circle cx="18" cy="21" r="1.5"/><path d="M3 3h2.4l2.5 13.4a1.5 1.5 0 001.5 1.2h9.6a1.5 1.5 0 001.5-1.2l1.5-7.4H6"/></svg>
+        <span data-i18n="header.cart">Корзина</span>
+        <span class="icon-btn__count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container">
+    <h1>
+      <span data-i18n="hero.h1">Каталог</span> <em data-i18n="hero.h2">косметики</em>
+    </h1>
+    <p data-i18n="hero.sub">Выберите категорию, чтобы увидеть товары</p>
+  </div>
+</section>
+
+<section class="cats">
+  <div class="container">
+    <div class="cats__grid" id="catsGrid">
+      <button class="cat-pill" data-cat="face">
+        <span class="cat-pill__icon">🧴</span>
+        <span class="cat-pill__body">
+          <span data-i18n="c.face">Уход за лицом</span>
+          <span class="cat-pill__count" data-count="face">— товаров</span>
+        </span>
+        <svg class="cat-pill__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <button class="cat-pill" data-cat="cleanse">
+        <span class="cat-pill__icon">🧼</span>
+        <span class="cat-pill__body">
+          <span data-i18n="c.cleanse">Очищение</span>
+          <span class="cat-pill__count" data-count="cleanse">— товаров</span>
+        </span>
+        <svg class="cat-pill__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <button class="cat-pill" data-cat="makeup">
+        <span class="cat-pill__icon">💄</span>
+        <span class="cat-pill__body">
+          <span data-i18n="c.makeup">Декоративная косметика</span>
+          <span class="cat-pill__count" data-count="makeup">— товаров</span>
+        </span>
+        <svg class="cat-pill__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <button class="cat-pill" data-cat="hair">
+        <span class="cat-pill__icon">💇</span>
+        <span class="cat-pill__body">
+          <span data-i18n="c.hair">Уход за волосами</span>
+          <span class="cat-pill__count" data-count="hair">— товаров</span>
+        </span>
+        <svg class="cat-pill__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <button class="cat-pill" data-cat="body">
+        <span class="cat-pill__icon">🌿</span>
+        <span class="cat-pill__body">
+          <span data-i18n="c.body">Уход за телом</span>
+          <span class="cat-pill__count" data-count="body">— товаров</span>
+        </span>
+        <svg class="cat-pill__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <button class="cat-pill" data-cat="spf">
+        <span class="cat-pill__icon">☀️</span>
+        <span class="cat-pill__body">
+          <span data-i18n="c.spf">Защита SPF</span>
+          <span class="cat-pill__count" data-count="spf">— товаров</span>
+        </span>
+        <svg class="cat-pill__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <button class="cat-pill" data-cat="man">
+        <span class="cat-pill__icon">🧔</span>
+        <span class="cat-pill__body">
+          <span data-i18n="c.man">Мужская линейка</span>
+          <span class="cat-pill__count" data-count="man">— товаров</span>
+        </span>
+        <svg class="cat-pill__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <button class="cat-pill" data-cat="sale">
+        <span class="cat-pill__icon">🏷</span>
+        <span class="cat-pill__body">
+          <span data-i18n="c.sale">Распродажа</span>
+          <span class="cat-pill__count" data-count="sale">— товаров</span>
+        </span>
+        <svg class="cat-pill__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <button class="cat-pill" data-cat="all">
+        <span class="cat-pill__icon">✨</span>
+        <span class="cat-pill__body">
+          <span data-i18n="c.all">Все товары</span>
+          <span class="cat-pill__count" data-count="all">— товаров</span>
+        </span>
+        <svg class="cat-pill__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="catalog" id="catalog">
+  <div class="container">
+    <button class="catalog__back" id="catalogBack">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+      <span data-i18n="back">Назад к категориям</span>
+    </button>
+    <div class="catalog__head">
+      <h2 id="catalogTitle">Каталог</h2>
+      <div class="catalog__sort">
+        <select id="sortSelect">
+          <option value="popular" data-i18n="sort.popular">По популярности</option>
+          <option value="price-asc" data-i18n="sort.priceAsc">Сначала дешёвые</option>
+          <option value="price-desc" data-i18n="sort.priceDesc">Сначала дорогие</option>
+          <option value="rating" data-i18n="sort.rating">По рейтингу</option>
+        </select>
+      </div>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+    <div class="catalog__empty" id="catalogEmpty" hidden>
+      <p data-i18n="cat.empty">В этой категории пока нет товаров</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <small>© 2026 VeraImporT</small>
+    <div class="footer__links">
+      <a href="tel:+998900000000">+998 90 000 00 00</a>
+      <a href="mailto:hello@veraimport.shop">hello@veraimport.shop</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ACCOUNT DRAWER (dynamic body) -->
+<div class="drawer" id="accountDrawer" aria-hidden="true">
+  <div class="drawer__overlay" data-close-drawer></div>
+  <aside class="drawer__panel" role="dialog">
+    <header class="drawer__head">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="drawer__back" id="accountBack" hidden aria-label="Back">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <h3 id="accountTitle">Аккаунт</h3>
+      </div>
+      <button class="drawer__close" data-close-drawer aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </header>
+    <div class="drawer__body" id="accountBody"></div>
+  </aside>
+</div>
+
+<!-- CART DRAWER -->
+<div class="drawer" id="cartDrawer" aria-hidden="true">
+  <div class="drawer__overlay" data-close-drawer></div>
+  <aside class="drawer__panel" role="dialog">
+    <header class="drawer__head">
+      <h3 data-i18n="cart.title">Корзина</h3>
+      <button class="drawer__close" data-close-drawer aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </header>
+    <div class="drawer__body">
+      <p class="cart-empty" id="cartEmpty" data-i18n="cart.empty">В корзине пока пусто</p>
+      <ul class="cart-items" id="cartItems"></ul>
+    </div>
+    <footer class="drawer__foot" id="cartFoot" hidden>
+      <div class="cart-total">
+        <span data-i18n="cart.total">Итого</span>
+        <strong id="cartTotal">0</strong>
+      </div>
+      <button class="btn btn--primary btn--block" id="checkoutBtn" data-i18n="cart.checkout">Оформить заказ</button>
+    </footer>
+  </aside>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="checkoutModal" aria-hidden="true">
+  <div class="modal__overlay" data-close-modal></div>
+  <div class="modal__dialog" role="dialog">
+    <button class="modal__close" data-close-modal aria-label="Close">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <h2 data-i18n="co.title">Оформление заказа</h2>
+    <p class="modal__sub" data-i18n="co.sub">Заполните данные — мы свяжемся для подтверждения.</p>
+    <form class="checkout-form" id="checkoutForm">
+      <div class="form-row">
+        <label><span data-i18n="co.name">Имя</span><input type="text" name="name" required /></label>
+        <label><span data-i18n="co.phone">Телефон</span><input type="tel" name="phone" required placeholder="+998..." /></label>
+      </div>
+      <label><span data-i18n="co.email">Email</span><input type="email" name="email" required /></label>
+      <label><span data-i18n="co.city">Город</span><input type="text" name="city" required /></label>
+      <label><span data-i18n="co.address">Адрес доставки</span><textarea name="address" rows="2" required></textarea></label>
+      <fieldset class="pay-methods">
+        <legend data-i18n="co.pay">Способ оплаты</legend>
+        <label class="pay"><input type="radio" name="pay" value="card" checked /><span data-i18n="co.payCard">Картой онлайн</span></label>
+        <label class="pay"><input type="radio" name="pay" value="cod" /><span data-i18n="co.payCod">При получении</span></label>
+      </fieldset>
+      <div class="order-summary">
+        <h4 data-i18n="co.summary">Состав заказа</h4>
+        <ul id="checkoutItems"></ul>
+        <div class="order-summary__total"><span data-i18n="co.total">Итого</span><strong id="checkoutTotal">0</strong></div>
+      </div>
+      <button type="submit" class="btn btn--primary btn--block" id="submitOrderBtn" data-i18n="co.submit">Подтвердить заказ</button>
+      <small class="form-note" data-i18n="co.note">Нажимая, вы соглашаетесь с обработкой данных.</small>
+    </form>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal" id="successModal" aria-hidden="true">
+  <div class="modal__overlay" data-close-modal></div>
+  <div class="modal__dialog modal__dialog--narrow" role="dialog">
+    <button class="modal__close" data-close-modal aria-label="Close">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="success__icon">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg>
+    </div>
+    <h2 data-i18n="ok.title">Заказ оформлен!</h2>
+    <p data-i18n="ok.text">Мы свяжемся с вами в течение 30 минут.</p>
+    <p class="success__id"><span data-i18n="ok.id">№ заказа:</span> <strong id="orderId">—</strong></p>
+    <button class="btn btn--primary" data-close-modal data-i18n="ok.close">Понятно</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// =====================================================
+// I18N (RU/UZ/EN)
+// =====================================================
+const I18N = {
+  ru: {
+    'top.city': 'Ташкент', 'top.help': 'Помощь', 'top.delivery': 'Доставка',
+    'header.account': 'Войти', 'header.cart': 'Корзина',
+    'search.ph': 'Найти товары',
+    'search.results': 'Результаты поиска',
+    'search.empty': 'По запросу «{q}» ничего не найдено',
+    'hero.h1': 'Каталог', 'hero.h2': 'косметики', 'hero.sub': 'Выберите категорию, чтобы увидеть товары',
+    'c.face': 'Уход за лицом', 'c.cleanse': 'Очищение', 'c.makeup': 'Декоративная косметика',
+    'c.hair': 'Уход за волосами', 'c.body': 'Уход за телом', 'c.spf': 'Защита SPF',
+    'c.man': 'Мужская линейка', 'c.sale': 'Распродажа', 'c.all': 'Все товары',
+    'count.products': 'товаров', 'back': 'Назад к категориям',
+    'sort.popular': 'По популярности', 'sort.priceAsc': 'Сначала дешёвые',
+    'sort.priceDesc': 'Сначала дорогие', 'sort.rating': 'По рейтингу',
+    'cat.empty': 'В этой категории пока нет товаров',
+
+    'auth.title': 'Вход в аккаунт',
+    'auth.tabIn': 'Вход', 'auth.tabUp': 'Регистрация',
+    'auth.name': 'Имя', 'auth.email': 'Email', 'auth.password': 'Пароль',
+    'auth.phone': 'Телефон',
+    'auth.login': 'Войти', 'auth.register': 'Зарегистрироваться',
+    'auth.intro.in': 'Войдите, чтобы видеть заказы и быстрее оформлять покупки.',
+    'auth.intro.up': 'Создайте аккаунт за 30 секунд.',
+    'auth.err.exists': 'Аккаунт с таким email уже существует',
+    'auth.err.notfound': 'Неверный email или пароль',
+    'auth.err.empty': 'Заполните все поля',
+    'auth.err.short': 'Пароль должен быть от 4 символов',
+
+    'me.account': 'Аккаунт', 'me.welcome': 'Добро пожаловать',
+    'me.profile': 'Профиль', 'me.orders': 'Мои заказы', 'me.fav': 'Избранное',
+    'me.becomeSeller': 'Стать продавцом', 'me.myShop': 'Мой магазин',
+    'me.settings': 'Настройки', 'me.logout': 'Выйти',
+    'me.client': 'Покупатель', 'me.seller': 'Продавец',
+
+    'profile.title': 'Профиль',
+    'profile.save': 'Сохранить изменения',
+    'profile.saved': 'Профиль обновлён',
+
+    'orders.title': 'Мои заказы',
+    'orders.empty': 'У вас пока нет заказов',
+    'orders.status.accepted': 'Принят',
+    'orders.status.cancelled': 'Отменён',
+    'orders.items': 'Товаров',
+    'orders.cancel': 'Отменить заказ',
+    'orders.cancelConfirm': 'Точно отменить заказ {id}?',
+    'orders.cancelled.toast': 'Заказ отменён',
+
+    'me.contract': 'Договор и тарифы',
+
+    'contract.title': 'Договор на продажу',
+    'contract.heroT': 'Условия работы продавцов',
+    'contract.heroD': 'Прозрачные правила, единая комиссия, выплаты без задержек.',
+    'contract.commission.t': 'Комиссия с продаж',
+    'contract.commission.d': 'С каждого оплаченного заказа',
+    'contract.payout.t': 'Выплаты на карту',
+    'contract.payout.d': 'Раз в 7 дней, по понедельникам',
+    'contract.payout.v': '7 дней',
+    'contract.min.t': 'Минимальный вывод',
+    'contract.min.d': 'С накопленного баланса',
+    'contract.fulfill.t': 'Хранение и упаковка',
+    'contract.fulfill.d': 'Бесплатная сборка заказов на складе VeraImporT',
+    'contract.fulfill.v': 'Бесплатно',
+    'contract.support.t': 'Поддержка',
+    'contract.support.d': 'Личный менеджер в Telegram',
+    'contract.support.v': '24/7',
+    'contract.tg': 'Обсудить договор с менеджером',
+    'contract.tgSub': 'Telegram-бот: @veraimport_bot',
+    'contract.accept': 'Я ознакомился и принимаю условия публичного договора и согласен на удержание комиссии с продаж.',
+    'contract.continue': 'Согласиться и продолжить',
+    'contract.view': 'Договор и тарифы',
+    'contract.viewBack': 'Закрыть',
+
+    'seller.title': 'Стать продавцом',
+    'seller.intro': 'Откройте магазин на VeraImporT за пару минут. Это бесплатно.',
+    'seller.shop': 'Название магазина',
+    'seller.shopPh': 'Например, Beauty Korea',
+    'seller.contact': 'Контактный телефон',
+    'seller.about': 'О магазине',
+    'seller.aboutPh': 'Опишите чем вы торгуете, регион доставки и т.д.',
+    'seller.submit': 'Открыть магазин',
+    'seller.created': 'Магазин открыт! Можно добавлять товары.',
+    'seller.dashTitle': 'Мой магазин',
+    'seller.statsProd': 'Товаров', 'seller.statsOrders': 'Заказы',
+    'seller.addProd': 'Добавить товар',
+    'seller.myProds': 'Мои товары',
+    'seller.noProds': 'Вы пока не добавили ни одного товара',
+    'seller.confirmDel': 'Удалить этот товар?',
+    'seller.deleted': 'Товар удалён',
+
+    'addProd.title': 'Добавить товар',
+    'addProd.name': 'Название товара',
+    'addProd.price': 'Цена (сум)',
+    'addProd.cat': 'Категория',
+    'addProd.img': 'URL изображения',
+    'addProd.imgPh': 'https://...',
+    'addProd.desc': 'Краткое описание',
+    'addProd.submit': 'Опубликовать',
+    'addProd.added': 'Товар опубликован в каталоге',
+
+    'cart.title': 'Корзина', 'cart.empty': 'В корзине пока пусто', 'cart.total': 'Итого',
+    'cart.checkout': 'Оформить заказ', 'cart.added': 'Товар добавлен в корзину',
+    'co.title': 'Оформление заказа', 'co.sub': 'Заполните данные — мы свяжемся для подтверждения.',
+    'co.name': 'Имя', 'co.phone': 'Телефон', 'co.email': 'Email', 'co.city': 'Город',
+    'co.address': 'Адрес доставки', 'co.pay': 'Способ оплаты', 'co.payCard': 'Картой онлайн',
+    'co.payCod': 'При получении', 'co.summary': 'Состав заказа', 'co.total': 'Итого',
+    'co.submit': 'Подтвердить заказ', 'co.note': 'Нажимая, вы соглашаетесь с обработкой данных.',
+    'ok.title': 'Заказ оформлен!', 'ok.text': 'Мы свяжемся с вами в течение 30 минут.',
+    'ok.id': '№ заказа:', 'ok.close': 'Понятно',
+    'p.add': 'В корзину', 'p.added': 'В корзине',
+    'p.installment': 'В рассрочку', 'p.month': '/мес',
+    'tag.new': 'Новинка', 'tag.sale': 'Скидка', 'tag.hit': 'Хит', 'tag.seller': 'От продавца',
+    'p.serum.t': 'Сыворотка с витамином C, 30 мл',
+    'p.cream.t': 'Увлажняющий крем с гиалуроном, 50 мл',
+    'p.cleanser.t': 'Очищающая пенка с алоэ, 150 мл',
+    'p.eye.t': 'Крем для зоны вокруг глаз, 15 мл',
+    'p.mask.t': 'Тканевая маска с зелёным чаем',
+    'p.spf.t': 'Солнцезащитный крем SPF 50+, 50 мл',
+    'p.body.t': 'Лосьон для тела с маслом ши, 250 мл',
+    'p.lip.t': 'Бальзам для губ восстанавливающий, 4 г',
+    'p.toner.t': 'Тонер с галактомисисом, 150 мл',
+    'p.lipstick.t': 'Помада матовая Color Sensational',
+    'p.mascara.t': 'Тушь Lash Sensational объёмная',
+    'p.foundation.t': 'Тональный крем True Match, 30 мл',
+    'p.shampoo.t': 'Шампунь Elseve восстанавливающий, 400 мл',
+    'p.mask-hair.t': 'Маска для волос Resistance, 200 мл',
+    'p.man-balm.t': 'Бальзам после бритья Sensitive, 100 мл',
+    'p.man-gel.t': 'Гель для душа Sport, 250 мл',
+    'p.scrub.t': 'Скраб для тела с морской солью, 200 мл',
+    'p.oil.t': 'Сухое масло для тела, 100 мл',
+    'p.foam.t': 'Пенка для чувствительной кожи, 236 мл',
+    'p.spf-stick.t': 'Солнцезащитный стик SPF 50, 22 г',
+    'cur': 'сум'
+  },
+  uz: {
+    'top.city': 'Toshkent', 'top.help': 'Yordam', 'top.delivery': 'Yetkazib berish',
+    'header.account': 'Kirish', 'header.cart': 'Savatcha',
+    'search.ph': 'Mahsulot qidirish',
+    'search.results': 'Qidiruv natijalari',
+    'search.empty': '«{q}» bo\'yicha hech narsa topilmadi',
+    'hero.h1': 'Kosmetika', 'hero.h2': 'katalogi', 'hero.sub': 'Mahsulotlarni ko\'rish uchun kategoriyani tanlang',
+    'c.face': 'Yuz parvarishi', 'c.cleanse': 'Tozalash', 'c.makeup': 'Dekorativ kosmetika',
+    'c.hair': 'Soch parvarishi', 'c.body': 'Tana parvarishi', 'c.spf': 'SPF himoya',
+    'c.man': 'Erkaklar uchun', 'c.sale': 'Chegirma', 'c.all': 'Barcha mahsulotlar',
+    'count.products': 'mahsulot', 'back': 'Kategoriyalarga qaytish',
+    'sort.popular': 'Mashhurligi', 'sort.priceAsc': 'Avval arzonlari',
+    'sort.priceDesc': 'Avval qimmatlari', 'sort.rating': 'Reyting bo\'yicha',
+    'cat.empty': 'Bu kategoriyada mahsulot yo\'q',
+
+    'auth.title': 'Akkauntga kirish',
+    'auth.tabIn': 'Kirish', 'auth.tabUp': 'Ro\'yxatdan o\'tish',
+    'auth.name': 'Ism', 'auth.email': 'Email', 'auth.password': 'Parol', 'auth.phone': 'Telefon',
+    'auth.login': 'Kirish', 'auth.register': 'Ro\'yxatdan o\'tish',
+    'auth.intro.in': 'Buyurtmalarni ko\'rish va tezroq xarid qilish uchun kiring.',
+    'auth.intro.up': '30 soniyada akkaunt yarating.',
+    'auth.err.exists': 'Bunday email allaqachon mavjud',
+    'auth.err.notfound': 'Noto\'g\'ri email yoki parol',
+    'auth.err.empty': 'Barcha maydonlarni to\'ldiring',
+    'auth.err.short': 'Parol kamida 4 belgi bo\'lishi kerak',
+
+    'me.account': 'Akkaunt', 'me.welcome': 'Xush kelibsiz',
+    'me.profile': 'Profil', 'me.orders': 'Buyurtmalarim', 'me.fav': 'Saralangan',
+    'me.becomeSeller': 'Sotuvchi bo\'lish', 'me.myShop': 'Mening do\'konim',
+    'me.settings': 'Sozlamalar', 'me.logout': 'Chiqish',
+    'me.client': 'Xaridor', 'me.seller': 'Sotuvchi',
+
+    'profile.title': 'Profil',
+    'profile.save': 'O\'zgarishlarni saqlash',
+    'profile.saved': 'Profil yangilandi',
+
+    'orders.title': 'Buyurtmalarim',
+    'orders.empty': 'Sizda hali buyurtma yo\'q',
+    'orders.status.accepted': 'Qabul qilindi',
+    'orders.status.cancelled': 'Bekor qilindi',
+    'orders.items': 'Mahsulotlar',
+    'orders.cancel': 'Buyurtmani bekor qilish',
+    'orders.cancelConfirm': '{id} buyurtmasi bekor qilinsinmi?',
+    'orders.cancelled.toast': 'Buyurtma bekor qilindi',
+
+    'me.contract': 'Shartnoma va tariflar',
+
+    'contract.title': 'Sotuv shartnomasi',
+    'contract.heroT': 'Sotuvchilar uchun shartlar',
+    'contract.heroD': 'Shaffof qoidalar, yagona komissiya, kechikishsiz to\'lovlar.',
+    'contract.commission.t': 'Sotuv komissiyasi',
+    'contract.commission.d': 'Har bir to\'langan buyurtmadan',
+    'contract.payout.t': 'Kartaga to\'lovlar',
+    'contract.payout.d': '7 kunda bir, dushanba kunlari',
+    'contract.payout.v': '7 kun',
+    'contract.min.t': 'Minimal yechib olish',
+    'contract.min.d': 'To\'plangan balansdan',
+    'contract.fulfill.t': 'Saqlash va o\'rash',
+    'contract.fulfill.d': 'VeraImporT omborida bepul yig\'ish',
+    'contract.fulfill.v': 'Bepul',
+    'contract.support.t': 'Qo\'llab-quvvatlash',
+    'contract.support.d': 'Telegram\'da shaxsiy menejer',
+    'contract.support.v': '24/7',
+    'contract.tg': 'Menejer bilan muhokama qilish',
+    'contract.tgSub': 'Telegram-bot: @veraimport_bot',
+    'contract.accept': 'Men ommaviy shartnoma shartlari bilan tanishdim va ularni qabul qilaman, sotuv komissiyasini ushlab qolishga roziman.',
+    'contract.continue': 'Roziman va davom etaman',
+    'contract.view': 'Shartnoma va tariflar',
+    'contract.viewBack': 'Yopish',
+
+    'seller.title': 'Sotuvchi bo\'lish',
+    'seller.intro': 'VeraImporT\'da bir necha daqiqada do\'kon oching. Bepul.',
+    'seller.shop': 'Do\'kon nomi',
+    'seller.shopPh': 'Masalan, Beauty Korea',
+    'seller.contact': 'Aloqa telefoni',
+    'seller.about': 'Do\'kon haqida',
+    'seller.aboutPh': 'Nima sotishingizni va yetkazib berish hududini yozing.',
+    'seller.submit': 'Do\'konni ochish',
+    'seller.created': 'Do\'kon ochildi! Endi mahsulot qo\'shishingiz mumkin.',
+    'seller.dashTitle': 'Mening do\'konim',
+    'seller.statsProd': 'Mahsulot', 'seller.statsOrders': 'Buyurtma',
+    'seller.addProd': 'Mahsulot qo\'shish',
+    'seller.myProds': 'Mening mahsulotlarim',
+    'seller.noProds': 'Siz hali mahsulot qo\'shmagansiz',
+    'seller.confirmDel': 'Ushbu mahsulot o\'chirilsinmi?',
+    'seller.deleted': 'Mahsulot o\'chirildi',
+
+    'addProd.title': 'Mahsulot qo\'shish',
+    'addProd.name': 'Mahsulot nomi',
+    'addProd.price': 'Narx (so\'m)',
+    'addProd.cat': 'Kategoriya',
+    'addProd.img': 'Rasm URL',
+    'addProd.imgPh': 'https://...',
+    'addProd.desc': 'Qisqacha tavsif',
+    'addProd.submit': 'Nashr qilish',
+    'addProd.added': 'Mahsulot katalogda nashr qilindi',
+
+    'cart.title': 'Savatcha', 'cart.empty': 'Savatcha bo\'sh', 'cart.total': 'Jami',
+    'cart.checkout': 'Buyurtma berish', 'cart.added': 'Savatchaga qo\'shildi',
+    'co.title': 'Buyurtma berish', 'co.sub': 'Ma\'lumotlarni to\'ldiring — bog\'lanamiz.',
+    'co.name': 'Ism', 'co.phone': 'Telefon', 'co.email': 'Email', 'co.city': 'Shahar',
+    'co.address': 'Yetkazib berish manzili', 'co.pay': 'To\'lov usuli',
+    'co.payCard': 'Onlayn karta', 'co.payCod': 'Qabul qilishda',
+    'co.summary': 'Buyurtma tarkibi', 'co.total': 'Jami',
+    'co.submit': 'Buyurtmani tasdiqlash', 'co.note': 'Bosish orqali rozilik bildirasiz.',
+    'ok.title': 'Buyurtma rasmiylashtirildi!', 'ok.text': '30 daqiqa ichida bog\'lanamiz.',
+    'ok.id': 'Raqami:', 'ok.close': 'Tushunarli',
+    'p.add': 'Savatga', 'p.added': 'Savatda',
+    'p.installment': 'Bo\'lib to\'lash', 'p.month': '/oy',
+    'tag.new': 'Yangi', 'tag.sale': 'Chegirma', 'tag.hit': 'Hit', 'tag.seller': 'Sotuvchidan',
+    'p.serum.t': 'C vitaminli sarum, 30 ml',
+    'p.cream.t': 'Gialuronli namlovchi krem, 50 ml',
+    'p.cleanser.t': 'Aloeli ko\'pik, 150 ml',
+    'p.eye.t': 'Ko\'z atrofi uchun krem, 15 ml',
+    'p.mask.t': 'Yashil choyli niqob',
+    'p.spf.t': 'Quyoshdan himoya SPF 50+, 50 ml',
+    'p.body.t': 'Shi yog\'li losyon, 250 ml',
+    'p.lip.t': 'Tiklovchi lab balzami, 4 g',
+    'p.toner.t': 'Galaktomisisli tonik, 150 ml',
+    'p.lipstick.t': 'Mat lab bo\'yog\'i Color Sensational',
+    'p.mascara.t': 'Lash Sensational tush',
+    'p.foundation.t': 'True Match ton krem, 30 ml',
+    'p.shampoo.t': 'Elseve shampuni, 400 ml',
+    'p.mask-hair.t': 'Soch niqobi Resistance, 200 ml',
+    'p.man-balm.t': 'Sensitive balzam, 100 ml',
+    'p.man-gel.t': 'Sport dush geli, 250 ml',
+    'p.scrub.t': 'Dengiz tuzli skrab, 200 ml',
+    'p.oil.t': 'Tana uchun quruq yog\', 100 ml',
+    'p.foam.t': 'Sezgir teri uchun ko\'pik, 236 ml',
+    'p.spf-stick.t': 'SPF 50 stik, 22 g',
+    'cur': 'so\'m'
+  },
+  en: {
+    'top.city': 'Tashkent', 'top.help': 'Help', 'top.delivery': 'Delivery',
+    'header.account': 'Sign in', 'header.cart': 'Cart',
+    'search.ph': 'Search products',
+    'search.results': 'Search results',
+    'search.empty': 'Nothing found for «{q}»',
+    'hero.h1': 'Cosmetics', 'hero.h2': 'catalog', 'hero.sub': 'Pick a category to see products',
+    'c.face': 'Face care', 'c.cleanse': 'Cleansing', 'c.makeup': 'Makeup',
+    'c.hair': 'Hair care', 'c.body': 'Body care', 'c.spf': 'SPF protection',
+    'c.man': 'Men\'s line', 'c.sale': 'Sale', 'c.all': 'All products',
+    'count.products': 'products', 'back': 'Back to categories',
+    'sort.popular': 'Popular', 'sort.priceAsc': 'Cheapest first',
+    'sort.priceDesc': 'Most expensive', 'sort.rating': 'By rating',
+    'cat.empty': 'No products in this category',
+
+    'auth.title': 'Sign in',
+    'auth.tabIn': 'Sign in', 'auth.tabUp': 'Register',
+    'auth.name': 'Name', 'auth.email': 'Email', 'auth.password': 'Password', 'auth.phone': 'Phone',
+    'auth.login': 'Sign in', 'auth.register': 'Create account',
+    'auth.intro.in': 'Sign in to track orders and check out faster.',
+    'auth.intro.up': 'Create an account in 30 seconds.',
+    'auth.err.exists': 'Account with this email already exists',
+    'auth.err.notfound': 'Wrong email or password',
+    'auth.err.empty': 'Fill in all fields',
+    'auth.err.short': 'Password must be at least 4 characters',
+
+    'me.account': 'Account', 'me.welcome': 'Welcome',
+    'me.profile': 'Profile', 'me.orders': 'My orders', 'me.fav': 'Favorites',
+    'me.becomeSeller': 'Become a seller', 'me.myShop': 'My shop',
+    'me.settings': 'Settings', 'me.logout': 'Sign out',
+    'me.client': 'Customer', 'me.seller': 'Seller',
+
+    'profile.title': 'Profile',
+    'profile.save': 'Save changes',
+    'profile.saved': 'Profile updated',
+
+    'orders.title': 'My orders',
+    'orders.empty': 'You have no orders yet',
+    'orders.status.accepted': 'Accepted',
+    'orders.status.cancelled': 'Cancelled',
+    'orders.items': 'Items',
+    'orders.cancel': 'Cancel order',
+    'orders.cancelConfirm': 'Cancel order {id}?',
+    'orders.cancelled.toast': 'Order cancelled',
+
+    'me.contract': 'Contract & rates',
+
+    'contract.title': 'Seller contract',
+    'contract.heroT': 'Terms for sellers',
+    'contract.heroD': 'Transparent rules, flat commission, on-time payouts.',
+    'contract.commission.t': 'Sales commission',
+    'contract.commission.d': 'Charged on each paid order',
+    'contract.payout.t': 'Payouts to card',
+    'contract.payout.d': 'Every 7 days, on Mondays',
+    'contract.payout.v': '7 days',
+    'contract.min.t': 'Minimum withdrawal',
+    'contract.min.d': 'From accumulated balance',
+    'contract.fulfill.t': 'Storage & packaging',
+    'contract.fulfill.d': 'Free fulfillment at VeraImporT warehouse',
+    'contract.fulfill.v': 'Free',
+    'contract.support.t': 'Support',
+    'contract.support.d': 'Personal manager on Telegram',
+    'contract.support.v': '24/7',
+    'contract.tg': 'Discuss the contract with a manager',
+    'contract.tgSub': 'Telegram bot: @veraimport_bot',
+    'contract.accept': 'I have read and accept the terms of the public contract and agree to commission deduction from sales.',
+    'contract.continue': 'Accept & continue',
+    'contract.view': 'Contract & rates',
+    'contract.viewBack': 'Close',
+
+    'seller.title': 'Become a seller',
+    'seller.intro': 'Open a shop on VeraImporT in minutes. It\'s free.',
+    'seller.shop': 'Shop name',
+    'seller.shopPh': 'e.g. Beauty Korea',
+    'seller.contact': 'Contact phone',
+    'seller.about': 'About the shop',
+    'seller.aboutPh': 'Describe what you sell, delivery area, etc.',
+    'seller.submit': 'Open shop',
+    'seller.created': 'Shop opened! You can add products now.',
+    'seller.dashTitle': 'My shop',
+    'seller.statsProd': 'Products', 'seller.statsOrders': 'Orders',
+    'seller.addProd': 'Add product',
+    'seller.myProds': 'My products',
+    'seller.noProds': 'You haven\'t added any products yet',
+    'seller.confirmDel': 'Delete this product?',
+    'seller.deleted': 'Product deleted',
+
+    'addProd.title': 'Add product',
+    'addProd.name': 'Product name',
+    'addProd.price': 'Price ($)',
+    'addProd.cat': 'Category',
+    'addProd.img': 'Image URL',
+    'addProd.imgPh': 'https://...',
+    'addProd.desc': 'Short description',
+    'addProd.submit': 'Publish',
+    'addProd.added': 'Product published in the catalog',
+
+    'cart.title': 'Cart', 'cart.empty': 'Your cart is empty', 'cart.total': 'Total',
+    'cart.checkout': 'Checkout', 'cart.added': 'Added to cart',
+    'co.title': 'Checkout', 'co.sub': 'Fill in your details — we\'ll contact you to confirm.',
+    'co.name': 'Name', 'co.phone': 'Phone', 'co.email': 'Email', 'co.city': 'City',
+    'co.address': 'Delivery address', 'co.pay': 'Payment method',
+    'co.payCard': 'Card online', 'co.payCod': 'Cash on delivery',
+    'co.summary': 'Order summary', 'co.total': 'Total',
+    'co.submit': 'Confirm order', 'co.note': 'By clicking, you agree to processing of personal data.',
+    'ok.title': 'Order placed!', 'ok.text': 'We\'ll contact you within 30 minutes.',
+    'ok.id': 'Order #:', 'ok.close': 'OK',
+    'p.add': 'Add to cart', 'p.added': 'In cart',
+    'p.installment': 'Installment', 'p.month': '/mo',
+    'tag.new': 'New', 'tag.sale': 'Sale', 'tag.hit': 'Bestseller', 'tag.seller': 'From seller',
+    'p.serum.t': 'Vitamin C serum, 30 ml',
+    'p.cream.t': 'Hyaluronic moisturizer, 50 ml',
+    'p.cleanser.t': 'Aloe cleansing foam, 150 ml',
+    'p.eye.t': 'Eye contour cream, 15 ml',
+    'p.mask.t': 'Green tea sheet mask',
+    'p.spf.t': 'Sunscreen SPF 50+, 50 ml',
+    'p.body.t': 'Shea body lotion, 250 ml',
+    'p.lip.t': 'Restoring lip balm, 4 g',
+    'p.toner.t': 'Galactomyces toner, 150 ml',
+    'p.lipstick.t': 'Color Sensational lipstick',
+    'p.mascara.t': 'Lash Sensational mascara',
+    'p.foundation.t': 'True Match foundation, 30 ml',
+    'p.shampoo.t': 'Elseve shampoo, 400 ml',
+    'p.mask-hair.t': 'Resistance hair mask, 200 ml',
+    'p.man-balm.t': 'Sensitive aftershave, 100 ml',
+    'p.man-gel.t': 'Sport shower gel, 250 ml',
+    'p.scrub.t': 'Sea salt body scrub, 200 ml',
+    'p.oil.t': 'Dry body oil, 100 ml',
+    'p.foam.t': 'Sensitive skin cleanser, 236 ml',
+    'p.spf-stick.t': 'Sun stick SPF 50, 22 g',
+    'cur': '$'
+  }
+};
+
+const I18nManager = {
+  current: localStorage.getItem('lang') || 'ru',
+  get(key) { return (I18N[this.current] && I18N[this.current][key]) || I18N.ru[key] || key; },
+  set(lang) {
+    if (!I18N[lang]) return;
+    this.current = lang;
+    localStorage.setItem('lang', lang);
+    document.documentElement.lang = lang;
+    this.apply();
+    document.dispatchEvent(new CustomEvent('lang:changed'));
+  },
+  apply() {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const v = this.get(el.getAttribute('data-i18n'));
+      if (v) el.textContent = v;
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const v = this.get(el.getAttribute('data-i18n-placeholder'));
+      if (v) el.setAttribute('placeholder', v);
+    });
+    const labels = { ru: 'Русский', uz: 'O\'zbekcha', en: 'English' };
+    const flags = { ru: '🇷🇺', uz: '🇺🇿', en: '🇬🇧' };
+    const cur = document.getElementById('langCurrent');
+    const flag = document.getElementById('langFlag');
+    if (cur) cur.textContent = labels[this.current];
+    if (flag) flag.textContent = flags[this.current];
+  },
+  formatPrice(value) {
+    // Base price is stored in UZS (so'm).
+    const cur = this.get('cur');
+    if (this.current === 'en') return `${cur}${(value/12500).toFixed(2)}`;
+    const locale = this.current === 'uz' ? 'uz-UZ' : 'ru-RU';
+    return `${value.toLocaleString(locale)} ${cur}`;
+  }
+};
+
+// =====================================================
+// DEFAULT PRODUCTS
+// =====================================================
+// Base price stored in UZS (so'm). EN view converts to USD via formatPrice.
+const DEFAULT_PRODUCTS = [
+  { id: 'serum', cat: 'face', tag: 'hit', rating: 4.8, reviews: 1284,
+    img: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&q=80',
+    price: 490000, oldPrice: 610000 },
+  { id: 'cream', cat: 'face', tag: 'new', rating: 4.7, reviews: 412,
+    img: 'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=600&q=80', price: 360000 },
+  { id: 'cleanser', cat: 'cleanse', rating: 4.6, reviews: 832,
+    img: 'https://images.unsplash.com/photo-1556228852-80b6e5eeff06?w=600&q=80', price: 240000 },
+  { id: 'eye', cat: 'face', rating: 4.5, reviews: 256,
+    img: 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600&q=80', price: 400000 },
+  { id: 'mask', cat: 'cleanse', tag: 'sale', rating: 4.8, reviews: 1820,
+    img: 'https://images.unsplash.com/photo-1612817288484-6f916006741a?w=600&q=80',
+    price: 175000, oldPrice: 275000 },
+  { id: 'spf', cat: 'spf', tag: 'hit', rating: 4.9, reviews: 3104,
+    img: 'https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=600&q=80', price: 325000 },
+  { id: 'body', cat: 'body', rating: 4.6, reviews: 489,
+    img: 'https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=600&q=80', price: 275000 },
+  { id: 'lip', cat: 'face', tag: 'new', rating: 4.7, reviews: 612,
+    img: 'https://images.unsplash.com/photo-1599733589046-8e147f4d9bce?w=600&q=80', price: 110000 },
+  { id: 'toner', cat: 'face', rating: 4.7, reviews: 945,
+    img: 'https://images.unsplash.com/photo-1631730486572-226d1f595b68?w=600&q=80', price: 260000 },
+  { id: 'lipstick', cat: 'makeup', tag: 'sale', rating: 4.5, reviews: 728,
+    img: 'https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=600&q=80',
+    price: 150000, oldPrice: 200000 },
+  { id: 'mascara', cat: 'makeup', rating: 4.6, reviews: 1432,
+    img: 'https://images.unsplash.com/photo-1631214540242-3cd5d3a8b2ef?w=600&q=80', price: 190000 },
+  { id: 'foundation', cat: 'makeup', tag: 'hit', rating: 4.7, reviews: 2103,
+    img: 'https://images.unsplash.com/photo-1631214540242-3cd5d3a8b2ef?w=600&q=80', price: 300000 },
+  { id: 'shampoo', cat: 'hair', rating: 4.4, reviews: 891,
+    img: 'https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?w=600&q=80', price: 225000 },
+  { id: 'mask-hair', cat: 'hair', tag: 'new', rating: 4.8, reviews: 412,
+    img: 'https://images.unsplash.com/photo-1571875257727-256c39da42af?w=600&q=80', price: 425000 },
+  { id: 'man-balm', cat: 'man', rating: 4.5, reviews: 678,
+    img: 'https://images.unsplash.com/photo-1581071743498-bc7c0f6cb18f?w=600&q=80', price: 140000 },
+  { id: 'man-gel', cat: 'man', tag: 'sale', rating: 4.4, reviews: 543,
+    img: 'https://images.unsplash.com/photo-1631730359585-6bbb7c47e2c1?w=600&q=80',
+    price: 120000, oldPrice: 160000 },
+  { id: 'scrub', cat: 'body', rating: 4.7, reviews: 367,
+    img: 'https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=600&q=80', price: 210000 },
+  { id: 'oil', cat: 'body', tag: 'new', rating: 4.9, reviews: 198,
+    img: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=600&q=80', price: 360000 },
+  { id: 'foam', cat: 'cleanse', rating: 4.7, reviews: 1567,
+    img: 'https://images.unsplash.com/photo-1571781565036-d3f759be73e4?w=600&q=80', price: 200000 },
+  { id: 'spf-stick', cat: 'spf', tag: 'new', rating: 4.6, reviews: 234,
+    img: 'https://images.unsplash.com/photo-1591375275624-c7d2c0d2d3a4?w=600&q=80', price: 240000 }
+];
+
+// User-added products from sellers (localStorage)
+const SellerProducts = {
+  items: [],
+  load() {
+    try { this.items = JSON.parse(localStorage.getItem('seller_products') || '[]'); }
+    catch { this.items = []; }
+  },
+  save() { localStorage.setItem('seller_products', JSON.stringify(this.items)); },
+  add(p) { this.items.push(p); this.save(); },
+  remove(id) {
+    this.items = this.items.filter(p => p.id !== id);
+    this.save();
+  },
+  byUser(userId) { return this.items.filter(p => p.sellerId === userId); }
+};
+
+function allProducts() {
+  return [...DEFAULT_PRODUCTS, ...SellerProducts.items];
+}
+
+function getProduct(id) { return allProducts().find(p => p.id === id); }
+
+function productTitle(p) {
+  if (p.title) return p.title;  // seller-added
+  return I18nManager.get(`p.${p.id}.t`);
+}
+
+const getPrice = p => p.price;
+const getOldPrice = p => p.oldPrice || null;
+const discountPct = p => p.oldPrice ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
+const installment = p => Math.ceil(p.price / 6);
+
+function categoryCount(catId) {
+  const all = allProducts();
+  if (catId === 'all') return all.length;
+  if (catId === 'sale') return all.filter(p => p.oldPrice).length;
+  return all.filter(p => p.cat === catId).length;
+}
+
+// =====================================================
+// AUTH (demo — localStorage, plain-text — NOT for production)
+// =====================================================
+const Auth = {
+  users: [],
+  current: null,
+
+  load() {
+    try { this.users = JSON.parse(localStorage.getItem('users') || '[]'); }
+    catch { this.users = []; }
+    const id = localStorage.getItem('currentUserId');
+    if (id) this.current = this.users.find(u => u.id === id) || null;
+  },
+  save() {
+    localStorage.setItem('users', JSON.stringify(this.users));
+    if (this.current) localStorage.setItem('currentUserId', this.current.id);
+    else localStorage.removeItem('currentUserId');
+  },
+  register({ name, email, password, phone }) {
+    if (!name || !email || !password) throw new Error('empty');
+    if (password.length < 4) throw new Error('short');
+    email = email.toLowerCase().trim();
+    if (this.users.some(u => u.email === email)) throw new Error('exists');
+    const user = {
+      id: 'u_' + Date.now().toString(36),
+      name, email, password, phone: phone || '',
+      isSeller: false, shop: null,
+      orders: [],
+      createdAt: new Date().toISOString()
+    };
+    this.users.push(user);
+    this.current = user;
+    this.save();
+    return user;
+  },
+  login(email, password) {
+    email = email.toLowerCase().trim();
+    const user = this.users.find(u => u.email === email && u.password === password);
+    if (!user) throw new Error('notfound');
+    this.current = user;
+    this.save();
+    return user;
+  },
+  logout() {
+    this.current = null;
+    this.save();
+  },
+  updateProfile(patch) {
+    if (!this.current) return;
+    Object.assign(this.current, patch);
+    this.save();
+  },
+  becomeSeller(shopData) {
+    if (!this.current) return;
+    this.current.isSeller = true;
+    this.current.shop = { ...shopData, createdAt: new Date().toISOString() };
+    this.save();
+  },
+  addOrder(order) {
+    if (!this.current) return;
+    this.current.orders.unshift(order);
+    this.save();
+  },
+  cancelOrder(orderId) {
+    if (!this.current) return false;
+    const o = this.current.orders.find(x => x.id === orderId);
+    if (!o || o.status === 'cancelled') return false;
+    o.status = 'cancelled';
+    o.cancelledAt = new Date().toISOString();
+    this.save();
+    return true;
+  }
+};
+
+// =====================================================
+// CART
+// =====================================================
+const Cart = {
+  items: [],
+  load() {
+    try { this.items = JSON.parse(localStorage.getItem('cart') || '[]'); }
+    catch { this.items = []; }
+  },
+  save() { localStorage.setItem('cart', JSON.stringify(this.items)); },
+  add(id) {
+    const e = this.items.find(i => i.id === id);
+    if (e) e.qty += 1; else this.items.push({ id, qty: 1 });
+    this.save(); this.render(); bumpCart();
+    toast(I18nManager.get('cart.added'), 'success');
+    updateAddButtons();
+  },
+  setQty(id, qty) {
+    const e = this.items.find(i => i.id === id); if (!e) return;
+    if (qty <= 0) this.items = this.items.filter(i => i.id !== id);
+    else e.qty = qty;
+    this.save(); this.render(); updateAddButtons();
+  },
+  remove(id) {
+    this.items = this.items.filter(i => i.id !== id);
+    this.save(); this.render(); updateAddButtons();
+  },
+  clear() { this.items = []; this.save(); this.render(); updateAddButtons(); },
+  has(id) { return this.items.some(i => i.id === id); },
+  count() { return this.items.reduce((s, i) => s + i.qty, 0); },
+  total() {
+    return this.items.reduce((s, i) => {
+      const p = getProduct(i.id);
+      return p ? s + getPrice(p) * i.qty : s;
+    }, 0);
+  },
+  detailed() {
+    return this.items.map(i => {
+      const p = getProduct(i.id);
+      return { ...i, product: p, lineTotal: p ? getPrice(p) * i.qty : 0 };
+    }).filter(x => x.product);
+  },
+  render() {
+    const count = this.count();
+    const cc = document.getElementById('cartCount');
+    if (cc) cc.textContent = count;
+
+    const list = document.getElementById('cartItems');
+    const empty = document.getElementById('cartEmpty');
+    const foot = document.getElementById('cartFoot');
+    if (!list) return;
+
+    if (count === 0) {
+      list.innerHTML = '';
+      empty.hidden = false;
+      foot.hidden = true;
+      return;
+    }
+    empty.hidden = true;
+    foot.hidden = false;
+
+    list.innerHTML = this.detailed().map(({ product, qty }) => {
+      const title = productTitle(product);
+      const price = I18nManager.formatPrice(getPrice(product));
+      return `<li class="cart-item" data-id="${product.id}">
+        <img class="cart-item__img" src="${product.img}" alt="${title}" loading="lazy" />
+        <div class="cart-item__body">
+          <span class="cart-item__title">${title}</span>
+          <span class="cart-item__price">${price}</span>
+          <div class="cart-item__qty">
+            <button data-act="dec">−</button>
+            <span>${qty}</span>
+            <button data-act="inc">+</button>
+          </div>
+        </div>
+        <button class="cart-item__remove" data-act="rm" aria-label="Remove">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-2 14a2 2 0 01-2 2H9a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+        </button>
+      </li>`;
+    }).join('');
+
+    document.getElementById('cartTotal').textContent = I18nManager.formatPrice(this.total());
+    this.renderCheckoutSummary();
+  },
+  renderCheckoutSummary() {
+    const list = document.getElementById('checkoutItems');
+    const totalEl = document.getElementById('checkoutTotal');
+    if (!list || !totalEl) return;
+    list.innerHTML = this.detailed().map(({ product, qty, lineTotal }) =>
+      `<li><span>${productTitle(product)} × ${qty}</span><span>${I18nManager.formatPrice(lineTotal)}</span></li>`
+    ).join('');
+    totalEl.textContent = I18nManager.formatPrice(this.total());
+  }
+};
+
+const Fav = {
+  items: [],
+  load() {
+    try { this.items = JSON.parse(localStorage.getItem('fav') || '[]'); }
+    catch { this.items = []; }
+  },
+  save() { localStorage.setItem('fav', JSON.stringify(this.items)); },
+  has(id) { return this.items.includes(id); },
+  toggle(id) {
+    if (this.has(id)) this.items = this.items.filter(x => x !== id);
+    else this.items.push(id);
+    this.save();
+  }
+};
+
+function bumpCart() {
+  const b = document.getElementById('cartBtn');
+  if (!b) return;
+  b.classList.add('bump');
+  setTimeout(() => b.classList.remove('bump'), 250);
+}
+
+function toast(msg, type) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.className = 'toast show' + (type ? ' toast--' + type : '');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.className = 'toast', 2200);
+}
+
+function updateAddButtons() {
+  document.querySelectorAll('[data-add]').forEach(btn => {
+    const id = btn.dataset.add;
+    const label = btn.querySelector('.add-label');
+    if (!label) return;
+    if (Cart.has(id)) {
+      btn.classList.add('is-in-cart');
+      label.textContent = I18nManager.get('p.added');
+    } else {
+      btn.classList.remove('is-in-cart');
+      label.textContent = I18nManager.get('p.add');
+    }
+  });
+}
+
+const PAYMENT_CONFIG = {
+  stripePaymentLinkUrl: '',
+  telegramBotToken: '',
+  telegramChatId: ''
+};
+
+// Contract config — change values without touching code/translations
+const CONTRACT_CONFIG = {
+  commissionPct: 8,             // % с продаж
+  minPayoutUzs: 600000,         // сум (база — UZS)
+  telegramBotUrl: 'https://t.me/veraimport_bot'  // ← поменять на свой бот
+};
+
+function getMinPayout() {
+  const v = CONTRACT_CONFIG.minPayoutUzs;
+  if (I18nManager.current === 'en') return '$' + (v / 12500).toFixed(0);
+  if (I18nManager.current === 'uz') return v.toLocaleString('uz-UZ') + ' so\'m';
+  return v.toLocaleString('ru-RU') + ' сум';
+}
+
+// =====================================================
+// UI / STATE
+// =====================================================
+const State = { category: null, sort: 'popular', accountView: 'home', search: '' };
+
+function init() {
+  I18nManager.set(I18nManager.current);
+  Auth.load();
+  Cart.load();
+  Fav.load();
+  SellerProducts.load();
+
+  renderPillCounts();
+  refreshHeaderActions();
+  Cart.render();
+  initLangMenu();
+  initSearch();
+  initPills();
+  initCatalogBack();
+  initSort();
+  initAccountDrawer();
+  initCartDrawer();
+  initCheckoutModal();
+
+  document.addEventListener('lang:changed', () => {
+    renderPillCounts();
+    if (State.category) renderProducts();
+    Cart.render();
+    refreshHeaderActions();
+    if (document.getElementById('accountDrawer').classList.contains('is-open')) renderAccountBody();
+    updateAddButtons();
+  });
+}
+
+// Bulletproof init: run now if DOM is already parsed, otherwise wait
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+
+function goHome() {
+  document.getElementById('catalog').classList.remove('is-visible');
+  document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+  State.category = null;
+  State.search = '';
+  const si = document.getElementById('searchInput');
+  if (si) { si.value = ''; document.getElementById('searchClear').hidden = true; }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderPillCounts() {
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const n = categoryCount(el.dataset.count);
+    el.textContent = `${n} ${I18nManager.get('count.products')}`;
+  });
+}
+
+function refreshHeaderActions() {
+  const btn = document.getElementById('accountBtn');
+  const label = document.getElementById('accountBtnLabel');
+  if (Auth.current) {
+    btn.classList.add('icon-btn--user');
+    btn.innerHTML = `<span class="user-avatar">${initials(Auth.current.name)}</span><span>${Auth.current.name.split(' ')[0]}</span>`;
+  } else {
+    btn.classList.remove('icon-btn--user');
+    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>${I18nManager.get('header.account')}</span>`;
+  }
+}
+
+function initials(name) {
+  return name.split(' ').map(s => s[0]).join('').slice(0, 2).toUpperCase();
+}
+
+function initSearch() {
+  const form = document.getElementById('searchForm');
+  const input = document.getElementById('searchInput');
+  const clear = document.getElementById('searchClear');
+  const catalog = document.getElementById('catalog');
+  if (!form || !input) return;
+
+  let debounce;
+  input.addEventListener('input', () => {
+    const v = input.value.trim();
+    clear.hidden = !v;
+    clearTimeout(debounce);
+    debounce = setTimeout(() => {
+      State.search = v;
+      if (v) {
+        const justOpened = !catalog.classList.contains('is-visible');
+        State.category = null;
+        document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+        catalog.classList.add('is-visible');
+        renderProducts();
+        updateAddButtons();
+        if (justOpened) setTimeout(() => catalog.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+      } else {
+        catalog.classList.remove('is-visible');
+        renderProducts();
+        updateAddButtons();
+      }
+    }, 180);
+  });
+
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { input.value = ''; input.dispatchEvent(new Event('input')); input.blur(); }
+  });
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (State.search) catalog.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  clear.addEventListener('click', () => {
+    input.value = '';
+    input.dispatchEvent(new Event('input'));
+    input.focus();
+  });
+}
+
+function initPills() {
+  document.querySelectorAll('.cat-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      State.category = pill.dataset.cat;
+      State.search = '';
+      const si = document.getElementById('searchInput');
+      if (si) { si.value = ''; document.getElementById('searchClear').hidden = true; }
+      renderProducts();
+      const cat = document.getElementById('catalog');
+      cat.classList.add('is-visible');
+      setTimeout(() => cat.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+    });
+  });
+}
+
+function initCatalogBack() {
+  document.getElementById('catalogBack')?.addEventListener('click', goHome);
+}
+
+function initSort() {
+  document.getElementById('sortSelect')?.addEventListener('change', e => {
+    State.sort = e.target.value;
+    renderProducts();
+    updateAddButtons();
+  });
+}
+
+function applyFilters() {
+  let list = allProducts();
+  if (State.search) {
+    const q = State.search.toLowerCase();
+    list = list.filter(p => productTitle(p).toLowerCase().includes(q));
+  } else if (State.category === 'sale') {
+    list = list.filter(p => p.oldPrice);
+  } else if (State.category && State.category !== 'all') {
+    list = list.filter(p => p.cat === State.category);
+  }
+  switch (State.sort) {
+    case 'price-asc': list.sort((a, b) => getPrice(a) - getPrice(b)); break;
+    case 'price-desc': list.sort((a, b) => getPrice(b) - getPrice(a)); break;
+    case 'rating': list.sort((a, b) => b.rating - a.rating); break;
+    default: list.sort((a, b) => b.reviews - a.reviews);
+  }
+  return list;
+}
+
+function renderProducts() {
+  const grid = document.getElementById('productGrid');
+  const empty = document.getElementById('catalogEmpty');
+  const title = document.getElementById('catalogTitle');
+  if (!grid) return;
+
+  const items = applyFilters();
+  if (title) {
+    if (State.search) {
+      title.textContent = `${I18nManager.get('search.results')}: «${State.search}»`;
+    } else {
+      const map = { face: 'c.face', cleanse: 'c.cleanse', makeup: 'c.makeup', hair: 'c.hair',
+                    body: 'c.body', spf: 'c.spf', man: 'c.man', sale: 'c.sale', all: 'c.all' };
+      title.textContent = I18nManager.get(map[State.category] || 'c.all');
+    }
+  }
+
+  if (items.length === 0) {
+    grid.innerHTML = '';
+    empty.hidden = false;
+    if (State.search) {
+      empty.querySelector('p').textContent =
+        I18nManager.get('search.empty').replace('{q}', State.search);
+    } else {
+      empty.querySelector('p').textContent = I18nManager.get('cat.empty');
+    }
+  } else {
+    empty.hidden = true;
+    grid.innerHTML = items.map(productCardHtml).join('');
+  }
+
+  grid.querySelectorAll('[data-add]').forEach(btn =>
+    btn.addEventListener('click', e => { e.preventDefault(); Cart.add(btn.dataset.add); }));
+  grid.querySelectorAll('[data-fav]').forEach(btn =>
+    btn.addEventListener('click', e => {
+      e.preventDefault(); e.stopPropagation();
+      Fav.toggle(btn.dataset.fav);
+      btn.classList.toggle('is-active');
+    }));
+}
+
+function productCardHtml(p) {
+  const title = productTitle(p);
+  const price = I18nManager.formatPrice(getPrice(p));
+  const old = getOldPrice(p);
+  const oldHtml = old ? `<span class="product__old-price">${I18nManager.formatPrice(old)}</span>` : '';
+  const inst = I18nManager.formatPrice(installment(p));
+  const isFav = Fav.has(p.id) ? 'is-active' : '';
+  const inCart = Cart.has(p.id);
+
+  let badge = '';
+  if (p.tag === 'sale' || p.oldPrice) badge += `<span class="badge-sale">−${discountPct(p)}%</span>`;
+  if (p.tag === 'new') badge += `<span class="badge-new">${I18nManager.get('tag.new')}</span>`;
+  if (p.tag === 'hit') badge += `<span class="badge-hit">${I18nManager.get('tag.hit')}</span>`;
+  if (p.sellerId) badge += `<span class="badge-seller">${I18nManager.get('tag.seller')}</span>`;
+
+  return `<article class="product">
+    <div class="product__image">
+      ${badge ? `<div class="product__badge">${badge}</div>` : ''}
+      <button class="product__fav ${isFav}" data-fav="${p.id}" aria-label="Favorite">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+      </button>
+      <img src="${p.img}" alt="${title}" loading="lazy" />
+    </div>
+    <div class="product__body">
+      <div class="product__price-row">
+        <span class="product__price">${price}</span>${oldHtml}
+      </div>
+      <div class="product__installment">${I18nManager.get('p.installment')} <strong>${inst}${I18nManager.get('p.month')}</strong></div>
+      <h3 class="product__title">${title}</h3>
+      <div class="product__rating">
+        <span class="product__rating-star">★</span>
+        <span>${(p.rating || 5).toFixed(1)}</span>
+        <span>· ${p.reviews || 0}</span>
+      </div>
+      <button class="product__add ${inCart ? 'is-in-cart' : ''}" data-add="${p.id}">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <span class="add-label">${inCart ? I18nManager.get('p.added') : I18nManager.get('p.add')}</span>
+      </button>
+    </div>
+  </article>`;
+}
+
+function initLangMenu() {
+  const wrap = document.querySelector('.lang');
+  const btn = document.getElementById('langBtn');
+  const menu = document.getElementById('langMenu');
+  if (!btn || !menu) return;
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    wrap.classList.toggle('is-open');
+  });
+  menu.querySelectorAll('[data-lang]').forEach(b =>
+    b.addEventListener('click', () => {
+      I18nManager.set(b.dataset.lang);
+      wrap.classList.remove('is-open');
+    }));
+  document.addEventListener('click', () => wrap.classList.remove('is-open'));
+}
+
+// =====================================================
+// ACCOUNT DRAWER (dynamic)
+// =====================================================
+function initAccountDrawer() {
+  const drawer = document.getElementById('accountDrawer');
+  document.getElementById('accountBtn').addEventListener('click', () => {
+    State.accountView = Auth.current ? 'home' : 'login';
+    renderAccountBody();
+    openDrawer(drawer);
+  });
+  drawer.querySelectorAll('[data-close-drawer]').forEach(el =>
+    el.addEventListener('click', () => closeDrawer(drawer)));
+  document.getElementById('accountBack').addEventListener('click', () => {
+    const backMap = {
+      sellerForm: 'becomeSeller',
+      contract: 'shop',
+      addProduct: 'shop'
+    };
+    State.accountView = backMap[State.accountView] || 'home';
+    renderAccountBody();
+  });
+}
+
+function setAccountTitle(t) {
+  document.getElementById('accountTitle').textContent = t;
+}
+function setAccountBack(show) {
+  document.getElementById('accountBack').hidden = !show;
+}
+
+function renderAccountBody() {
+  const body = document.getElementById('accountBody');
+  if (!Auth.current) {
+    setAccountTitle(I18nManager.get('auth.title'));
+    setAccountBack(false);
+    body.innerHTML = authViewHtml();
+    bindAuthView();
+    return;
+  }
+  switch (State.accountView) {
+    case 'profile': renderProfileView(body); break;
+    case 'orders': renderOrdersView(body); break;
+    case 'becomeSeller': renderContractStep(body); break;
+    case 'sellerForm': renderSellerFormView(body); break;
+    case 'shop': renderShopView(body); break;
+    case 'contract': renderContractView(body); break;
+    case 'addProduct': renderAddProductView(body); break;
+    default: renderHomeView(body);
+  }
+}
+
+function renderHomeView(body) {
+  setAccountTitle(I18nManager.get('me.account'));
+  setAccountBack(false);
+  const u = Auth.current;
+  const ordersCount = u.orders.length;
+  const sellerProdCount = u.isSeller ? SellerProducts.byUser(u.id).length : 0;
+
+  body.innerHTML = `
+    <div class="user-card">
+      <div class="user-card__avatar">${initials(u.name)}</div>
+      <div class="user-card__info">
+        <div class="user-card__name">${u.name}</div>
+        <div class="user-card__email">${u.email}</div>
+        <span class="user-card__badge">${u.isSeller ? I18nManager.get('me.seller') : I18nManager.get('me.client')}</span>
+      </div>
+    </div>
+    <nav class="menu-list">
+      <button data-view="profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>${I18nManager.get('me.profile')}</span>
+      </button>
+      <button data-view="orders">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg>
+        <span>${I18nManager.get('me.orders')}</span>
+        ${ordersCount ? `<span class="menu-badge">${ordersCount}</span>` : ''}
+      </button>
+      ${u.isSeller ? `
+        <button data-view="shop">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1-5h16l1 5M5 9v11a1 1 0 001 1h12a1 1 0 001-1V9M9 13h6"/></svg>
+          <span>${I18nManager.get('me.myShop')}</span>
+          ${sellerProdCount ? `<span class="menu-badge">${sellerProdCount}</span>` : ''}
+        </button>
+      ` : `
+        <button data-view="becomeSeller">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          <span>${I18nManager.get('me.becomeSeller')}</span>
+        </button>
+      `}
+      <div class="menu-divider"></div>
+      <button id="logoutBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span>${I18nManager.get('me.logout')}</span>
+      </button>
+    </nav>
+  `;
+  body.querySelectorAll('[data-view]').forEach(b =>
+    b.addEventListener('click', () => { State.accountView = b.dataset.view; renderAccountBody(); }));
+  body.querySelector('#logoutBtn').addEventListener('click', () => {
+    Auth.logout();
+    refreshHeaderActions();
+    State.accountView = 'login';
+    renderAccountBody();
+  });
+}
+
+function authViewHtml() {
+  return `
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="in">${I18nManager.get('auth.tabIn')}</button>
+      <button class="auth-tab" data-tab="up">${I18nManager.get('auth.tabUp')}</button>
+    </div>
+    <p style="color:var(--text-muted);font-size:13px;margin-bottom:14px;" id="authIntro">${I18nManager.get('auth.intro.in')}</p>
+    <form class="auth-form" id="authForm">
+      <div class="auth-error" id="authError"></div>
+      <label class="auth-name-field" style="display:none">
+        <span>${I18nManager.get('auth.name')}</span>
+        <input type="text" name="name" />
+      </label>
+      <label class="auth-phone-field" style="display:none">
+        <span>${I18nManager.get('auth.phone')}</span>
+        <input type="tel" name="phone" placeholder="+998..." />
+      </label>
+      <label>
+        <span>${I18nManager.get('auth.email')}</span>
+        <input type="email" name="email" required />
+      </label>
+      <label>
+        <span>${I18nManager.get('auth.password')}</span>
+        <input type="password" name="password" required minlength="4" />
+      </label>
+      <button type="submit" class="btn btn--primary btn--block" id="authSubmit">${I18nManager.get('auth.login')}</button>
+    </form>
+  `;
+}
+
+function bindAuthView() {
+  let mode = 'in';
+  const tabs = document.querySelectorAll('.auth-tab');
+  const submit = document.getElementById('authSubmit');
+  const intro = document.getElementById('authIntro');
+  const nameField = document.querySelector('.auth-name-field');
+  const phoneField = document.querySelector('.auth-phone-field');
+  const errEl = document.getElementById('authError');
+  const form = document.getElementById('authForm');
+
+  function setMode(m) {
+    mode = m;
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === m));
+    if (m === 'up') {
+      nameField.style.display = 'grid';
+      phoneField.style.display = 'grid';
+      nameField.querySelector('input').required = true;
+      submit.textContent = I18nManager.get('auth.register');
+      intro.textContent = I18nManager.get('auth.intro.up');
+    } else {
+      nameField.style.display = 'none';
+      phoneField.style.display = 'none';
+      nameField.querySelector('input').required = false;
+      submit.textContent = I18nManager.get('auth.login');
+      intro.textContent = I18nManager.get('auth.intro.in');
+    }
+    errEl.classList.remove('show');
+  }
+
+  tabs.forEach(t => t.addEventListener('click', () => setMode(t.dataset.tab)));
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    errEl.classList.remove('show');
+    try {
+      if (mode === 'up') Auth.register(data);
+      else Auth.login(data.email, data.password);
+      refreshHeaderActions();
+      State.accountView = 'home';
+      renderAccountBody();
+      toast(`${I18nManager.get('me.welcome')}, ${Auth.current.name}!`, 'success');
+    } catch (err) {
+      const key = 'auth.err.' + err.message;
+      errEl.textContent = I18nManager.get(key) || err.message;
+      errEl.classList.add('show');
+    }
+  });
+}
+
+function renderProfileView(body) {
+  setAccountTitle(I18nManager.get('profile.title'));
+  setAccountBack(true);
+  const u = Auth.current;
+  body.innerHTML = `
+    <form class="profile-form" id="profileForm">
+      <label>
+        <span>${I18nManager.get('auth.name')}</span>
+        <input type="text" name="name" value="${u.name}" required />
+      </label>
+      <label>
+        <span>${I18nManager.get('auth.email')}</span>
+        <input type="email" name="email" value="${u.email}" required />
+      </label>
+      <label>
+        <span>${I18nManager.get('auth.phone')}</span>
+        <input type="tel" name="phone" value="${u.phone || ''}" placeholder="+998..." />
+      </label>
+      <label>
+        <span>${I18nManager.get('auth.password')}</span>
+        <input type="password" name="password" value="${u.password}" required minlength="4" />
+      </label>
+      <button type="submit" class="btn btn--primary btn--block">${I18nManager.get('profile.save')}</button>
+    </form>
+  `;
+  document.getElementById('profileForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target));
+    Auth.updateProfile(data);
+    refreshHeaderActions();
+    toast(I18nManager.get('profile.saved'), 'success');
+  });
+}
+
+function renderOrdersView(body) {
+  setAccountTitle(I18nManager.get('orders.title'));
+  setAccountBack(true);
+  const orders = Auth.current.orders;
+  if (!orders.length) {
+    body.innerHTML = `<p style="text-align:center;color:var(--text-muted);padding:60px 0;">${I18nManager.get('orders.empty')}</p>`;
+    return;
+  }
+  body.innerHTML = orders.map(o => {
+    const cancelled = o.status === 'cancelled';
+    const statusKey = cancelled ? 'orders.status.cancelled' : 'orders.status.accepted';
+    return `
+      <div class="order-card ${cancelled ? 'is-cancelled' : ''}" data-oid="${o.id}">
+        <div class="order-card__head">
+          <span class="order-card__id">${o.id}</span>
+          <span class="order-card__date">${new Date(o.createdAt).toLocaleDateString()}</span>
+        </div>
+        <div>
+          <span class="order-card__status ${cancelled ? 'order-card__status--cancelled' : ''}">
+            ${I18nManager.get(statusKey)}
+          </span>
+        </div>
+        <div class="order-card__items">${I18nManager.get('orders.items')}: ${o.items.length}</div>
+        <div class="order-card__total">
+          <span>${I18nManager.get('co.total')}</span>
+          <strong>${I18nManager.formatPrice(o.total)}</strong>
+        </div>
+        ${cancelled ? '' : `
+          <button class="order-card__cancel" data-cancel="${o.id}">
+            ${I18nManager.get('orders.cancel')}
+          </button>
+        `}
+      </div>
+    `;
+  }).join('');
+
+  body.querySelectorAll('[data-cancel]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.cancel;
+      const msg = I18nManager.get('orders.cancelConfirm').replace('{id}', id);
+      if (!confirm(msg)) return;
+      if (Auth.cancelOrder(id)) {
+        toast(I18nManager.get('orders.cancelled.toast'), 'success');
+        renderOrdersView(body);
+      }
+    });
+  });
+}
+
+function contractTermsHtml() {
+  return `
+    <div class="contract-hero">
+      <h4>${I18nManager.get('contract.heroT')}</h4>
+      <p>${I18nManager.get('contract.heroD')}</p>
+    </div>
+    <div class="contract-terms">
+      <div class="contract-term">
+        <div class="contract-term__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+        </div>
+        <div class="contract-term__body">
+          <div class="contract-term__title">${I18nManager.get('contract.commission.t')}</div>
+          <div class="contract-term__desc">${I18nManager.get('contract.commission.d')}</div>
+        </div>
+        <div class="contract-term__value">${CONTRACT_CONFIG.commissionPct}%</div>
+      </div>
+      <div class="contract-term">
+        <div class="contract-term__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        </div>
+        <div class="contract-term__body">
+          <div class="contract-term__title">${I18nManager.get('contract.payout.t')}</div>
+          <div class="contract-term__desc">${I18nManager.get('contract.payout.d')}</div>
+        </div>
+        <div class="contract-term__value">${I18nManager.get('contract.payout.v')}</div>
+      </div>
+      <div class="contract-term">
+        <div class="contract-term__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>
+        </div>
+        <div class="contract-term__body">
+          <div class="contract-term__title">${I18nManager.get('contract.min.t')}</div>
+          <div class="contract-term__desc">${I18nManager.get('contract.min.d')}</div>
+        </div>
+        <div class="contract-term__value">${getMinPayout()}</div>
+      </div>
+      <div class="contract-term">
+        <div class="contract-term__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        </div>
+        <div class="contract-term__body">
+          <div class="contract-term__title">${I18nManager.get('contract.fulfill.t')}</div>
+          <div class="contract-term__desc">${I18nManager.get('contract.fulfill.d')}</div>
+        </div>
+        <div class="contract-term__value">${I18nManager.get('contract.fulfill.v')}</div>
+      </div>
+      <div class="contract-term">
+        <div class="contract-term__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        </div>
+        <div class="contract-term__body">
+          <div class="contract-term__title">${I18nManager.get('contract.support.t')}</div>
+          <div class="contract-term__desc">${I18nManager.get('contract.support.d')}</div>
+        </div>
+        <div class="contract-term__value">${I18nManager.get('contract.support.v')}</div>
+      </div>
+    </div>
+    <a class="contract-tg" href="${CONTRACT_CONFIG.telegramBotUrl}" target="_blank" rel="noopener">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.5L2.5 11.8c-1 .4-1 1 .1 1.3l4.7 1.5 1.8 5.7c.2.7.5.9 1.1.6l2.9-2.1 4.8 3.6c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5z"/></svg>
+      <div>
+        <div>${I18nManager.get('contract.tg')}</div>
+        <div class="contract-tg__sub">${I18nManager.get('contract.tgSub')}</div>
+      </div>
+    </a>
+  `;
+}
+
+// Step 1 of becoming a seller — show contract with checkbox & accept
+function renderContractStep(body) {
+  setAccountTitle(I18nManager.get('contract.title'));
+  setAccountBack(true);
+  body.innerHTML = `
+    ${contractTermsHtml()}
+    <label class="contract-accept">
+      <input type="checkbox" id="acceptChk" />
+      <span>${I18nManager.get('contract.accept')}</span>
+    </label>
+    <button type="button" class="btn btn--primary btn--block" id="acceptBtn" disabled>
+      ${I18nManager.get('contract.continue')}
+    </button>
+  `;
+  const chk = document.getElementById('acceptChk');
+  const btn = document.getElementById('acceptBtn');
+  chk.addEventListener('change', () => { btn.disabled = !chk.checked; });
+  btn.addEventListener('click', () => {
+    State.accountView = 'sellerForm';
+    renderAccountBody();
+  });
+}
+
+// Step 2 — the actual shop registration form
+function renderSellerFormView(body) {
+  setAccountTitle(I18nManager.get('seller.title'));
+  setAccountBack(true);
+  body.innerHTML = `
+    <p style="color:var(--text-muted);font-size:13px;margin-bottom:14px;">${I18nManager.get('seller.intro')}</p>
+    <form class="seller-form" id="sellerForm">
+      <label>
+        <span>${I18nManager.get('seller.shop')}</span>
+        <input type="text" name="shopName" required placeholder="${I18nManager.get('seller.shopPh')}" />
+      </label>
+      <label>
+        <span>${I18nManager.get('seller.contact')}</span>
+        <input type="tel" name="contact" required placeholder="+998..." value="${Auth.current.phone || ''}" />
+      </label>
+      <label>
+        <span>${I18nManager.get('seller.about')}</span>
+        <textarea name="about" rows="3" placeholder="${I18nManager.get('seller.aboutPh')}"></textarea>
+      </label>
+      <button type="submit" class="btn btn--primary btn--block">${I18nManager.get('seller.submit')}</button>
+    </form>
+  `;
+  document.getElementById('sellerForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target));
+    Auth.becomeSeller(data);
+    toast(I18nManager.get('seller.created'), 'success');
+    State.accountView = 'shop';
+    renderAccountBody();
+  });
+}
+
+// Read-only contract view (from seller dashboard)
+function renderContractView(body) {
+  setAccountTitle(I18nManager.get('contract.view'));
+  setAccountBack(true);
+  body.innerHTML = `${contractTermsHtml()}
+    <button type="button" class="btn btn--ghost btn--block" id="closeContract">${I18nManager.get('contract.viewBack')}</button>
+  `;
+  document.getElementById('closeContract').addEventListener('click', () => {
+    State.accountView = 'shop';
+    renderAccountBody();
+  });
+}
+
+function renderShopView(body) {
+  setAccountTitle(I18nManager.get('seller.dashTitle'));
+  setAccountBack(true);
+  const u = Auth.current;
+  const myProds = SellerProducts.byUser(u.id);
+  body.innerHTML = `
+    <div class="seller-info-card">
+      <h4>${u.shop.shopName}</h4>
+      <p>${u.shop.about || ''}</p>
+      <div class="seller-stats">
+        <div class="seller-stat">
+          <strong>${myProds.length}</strong>
+          <span>${I18nManager.get('seller.statsProd')}</span>
+        </div>
+        <div class="seller-stat">
+          <strong>0</strong>
+          <span>${I18nManager.get('seller.statsOrders')}</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;">
+      <button class="btn btn--primary" data-view="addProduct">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        ${I18nManager.get('seller.addProd')}
+      </button>
+      <button class="btn btn--ghost" data-view="contract">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
+        ${I18nManager.get('me.contract')}
+      </button>
+    </div>
+    <div class="section-title">${I18nManager.get('seller.myProds')}</div>
+    <div id="sellerProds">
+      ${myProds.length === 0
+        ? `<p style="text-align:center;color:var(--text-muted);padding:30px 0;">${I18nManager.get('seller.noProds')}</p>`
+        : myProds.map(p => `
+            <div class="seller-prod" data-id="${p.id}">
+              <img class="seller-prod__img" src="${p.img}" alt="${p.title}" />
+              <div class="seller-prod__body">
+                <div class="seller-prod__title">${p.title}</div>
+                <div class="seller-prod__price">${I18nManager.formatPrice(p.price)}</div>
+              </div>
+              <button class="seller-prod__del" data-del="${p.id}" aria-label="Delete">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-2 14a2 2 0 01-2 2H9a2 2 0 01-2-2L5 6"/></svg>
+              </button>
+            </div>
+          `).join('')
+      }
+    </div>
+  `;
+  body.querySelectorAll('[data-view]').forEach(b =>
+    b.addEventListener('click', () => {
+      State.accountView = b.dataset.view;
+      renderAccountBody();
+    }));
+  body.querySelectorAll('[data-del]').forEach(btn =>
+    btn.addEventListener('click', () => {
+      if (!confirm(I18nManager.get('seller.confirmDel'))) return;
+      SellerProducts.remove(btn.dataset.del);
+      renderPillCounts();
+      if (State.category) renderProducts();
+      renderShopView(body);
+      toast(I18nManager.get('seller.deleted'));
+    }));
+}
+
+function renderAddProductView(body) {
+  setAccountTitle(I18nManager.get('addProd.title'));
+  setAccountBack(true);
+  const cats = ['face', 'cleanse', 'makeup', 'hair', 'body', 'spf', 'man'];
+  body.innerHTML = `
+    <form class="seller-form" id="addProdForm">
+      <label>
+        <span>${I18nManager.get('addProd.name')}</span>
+        <input type="text" name="title" required maxlength="80" />
+      </label>
+      <div class="form-row">
+        <label>
+          <span>${I18nManager.get('addProd.price')}</span>
+          <input type="number" name="price" required min="1" />
+        </label>
+        <label>
+          <span>${I18nManager.get('addProd.cat')}</span>
+          <select name="cat" required>
+            ${cats.map(c => `<option value="${c}">${I18nManager.get('c.' + c)}</option>`).join('')}
+          </select>
+        </label>
+      </div>
+      <label>
+        <span>${I18nManager.get('addProd.img')}</span>
+        <input type="url" name="img" required placeholder="${I18nManager.get('addProd.imgPh')}" value="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=600&q=80" />
+      </label>
+      <label>
+        <span>${I18nManager.get('addProd.desc')}</span>
+        <textarea name="desc" rows="2"></textarea>
+      </label>
+      <button type="submit" class="btn btn--primary btn--block">${I18nManager.get('addProd.submit')}</button>
+    </form>
+  `;
+  document.getElementById('addProdForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target));
+    // EN seller enters price in $, others enter in UZS — store base = UZS
+    const inputPrice = Number(data.price);
+    const priceUzs = I18nManager.current === 'en'
+      ? Math.round(inputPrice * 12500)
+      : inputPrice;
+    const product = {
+      id: 'sp_' + Date.now().toString(36),
+      sellerId: Auth.current.id,
+      sellerName: Auth.current.shop.shopName,
+      cat: data.cat,
+      title: data.title,
+      desc: data.desc,
+      img: data.img,
+      price: priceUzs,
+      tag: 'new',
+      rating: 5.0, reviews: 0
+    };
+    SellerProducts.add(product);
+    renderPillCounts();
+    if (State.category) renderProducts();
+    toast(I18nManager.get('addProd.added'), 'success');
+    State.accountView = 'shop';
+    renderAccountBody();
+  });
+}
+
+// =====================================================
+// CART DRAWER
+// =====================================================
+function initCartDrawer() {
+  const drawer = document.getElementById('cartDrawer');
+  document.getElementById('cartBtn').addEventListener('click', () => openDrawer(drawer));
+  drawer.querySelectorAll('[data-close-drawer]').forEach(el =>
+    el.addEventListener('click', () => closeDrawer(drawer)));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      closeDrawer(drawer);
+      closeDrawer(document.getElementById('accountDrawer'));
+    }
+  });
+  document.getElementById('cartItems').addEventListener('click', e => {
+    const item = e.target.closest('.cart-item');
+    if (!item) return;
+    const id = item.dataset.id;
+    const act = e.target.closest('[data-act]')?.dataset.act;
+    if (act === 'inc') Cart.setQty(id, (Cart.items.find(i => i.id === id)?.qty || 0) + 1);
+    if (act === 'dec') Cart.setQty(id, (Cart.items.find(i => i.id === id)?.qty || 0) - 1);
+    if (act === 'rm') Cart.remove(id);
+  });
+}
+
+function openDrawer(d) {
+  d.classList.add('is-open');
+  d.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+function closeDrawer(d) {
+  if (!d) return;
+  d.classList.remove('is-open');
+  d.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+// =====================================================
+// CHECKOUT
+// =====================================================
+function initCheckoutModal() {
+  const checkout = document.getElementById('checkoutModal');
+  const success = document.getElementById('successModal');
+  const form = document.getElementById('checkoutForm');
+
+  document.getElementById('checkoutBtn').addEventListener('click', () => {
+    if (Cart.count() === 0) return;
+    Cart.renderCheckoutSummary();
+    // pre-fill from profile
+    if (Auth.current) {
+      form.elements.name.value = Auth.current.name || '';
+      form.elements.email.value = Auth.current.email || '';
+      form.elements.phone.value = Auth.current.phone || '';
+    }
+    openModal(checkout);
+    closeDrawer(document.getElementById('cartDrawer'));
+  });
+
+  document.querySelectorAll('[data-close-modal]').forEach(el => {
+    el.addEventListener('click', () => {
+      el.closest('.modal').classList.remove('is-open');
+      if (![...document.querySelectorAll('.modal')].some(m => m.classList.contains('is-open'))) {
+        document.body.style.overflow = '';
+      }
+    });
+  });
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    const orderId = 'VI-' + Date.now().toString(36).toUpperCase();
+    const order = {
+      id: orderId, customer: data,
+      items: Cart.detailed().map(({ product, qty, lineTotal }) => ({
+        id: product.id,
+        title: productTitle(product),
+        qty, price: getPrice(product), lineTotal
+      })),
+      total: Cart.total(), currency: I18nManager.get('cur'),
+      status: 'accepted',
+      createdAt: new Date().toISOString()
+    };
+
+    const btn = document.getElementById('submitOrderBtn');
+    btn.disabled = true;
+    const orig = btn.textContent;
+    btn.textContent = '...';
+    try {
+      await sendOrderToTelegram(order);
+      if (Auth.current) Auth.addOrder(order);
+      if (data.pay === 'card' && PAYMENT_CONFIG.stripePaymentLinkUrl) {
+        window.location.href = PAYMENT_CONFIG.stripePaymentLinkUrl;
+        return;
+      }
+      document.getElementById('orderId').textContent = orderId;
+      checkout.classList.remove('is-open');
+      openModal(success);
+      Cart.clear();
+      form.reset();
+    } catch (err) { console.error(err); toast('Error', 'error'); }
+    finally { btn.disabled = false; btn.textContent = orig; }
+  });
+}
+
+function openModal(m) {
+  m.classList.add('is-open');
+  m.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+async function sendOrderToTelegram(order) {
+  const { telegramBotToken, telegramChatId } = PAYMENT_CONFIG;
+  if (!telegramBotToken || !telegramChatId) return;
+  const lines = [
+    `🛍 *Заказ ${order.id}*`,
+    `*Клиент:* ${order.customer.name}`,
+    `*Телефон:* ${order.customer.phone}`,
+    `*Email:* ${order.customer.email}`,
+    `*Адрес:* ${order.customer.city}, ${order.customer.address}`,
+    `*Оплата:* ${order.customer.pay === 'card' ? 'Карта' : 'При получении'}`,
+    '',
+    ...order.items.map(i => `• ${i.title} × ${i.qty} = ${i.lineTotal} ${order.currency}`),
+    '',
+    `*Итого:* ${order.total} ${order.currency}`
+  ].join('\n');
+  await fetch(`https://api.telegram.org/bot${telegramBotToken}/sendMessage`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: telegramChatId, text: lines, parse_mode: 'Markdown' })
+  });
+}
+</script>
+</body>
+</html>
