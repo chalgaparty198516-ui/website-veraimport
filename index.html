@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>VeraImporT — каталог косметики</title>
+<title>SevaImport — каталог косметики</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -747,12 +747,25 @@ p { margin: 0; }
 .order-summary li {
   display: flex; justify-content: space-between; gap: 12px; font-size: 13px;
 }
+.order-summary__discount {
+  display: flex; justify-content: space-between; gap: 12px;
+  font-size: 13px; color: var(--success);
+  padding: 6px 0; border-top: 1px dashed var(--line);
+}
+.order-summary__discount[hidden] { display: none; }
+.order-summary__discount em { font-style: normal; opacity: .7; }
 .order-summary__total {
   display: flex; justify-content: space-between;
   padding-top: 12px; border-top: 1px solid var(--line);
   font-weight: 700;
 }
 .order-summary__total strong { font-size: 16px; }
+.promo__row { display: flex; gap: 8px; }
+.promo__row input { flex: 1; }
+.promo__row .btn { flex-shrink: 0; }
+.promo__status { font-size: 12px; margin-top: 4px; }
+.promo__status--ok { color: var(--success); }
+.promo__status--err { color: var(--danger); }
 .form-note { font-size: 11px; color: var(--text-muted); text-align: center; }
 
 .success__icon {
@@ -834,8 +847,8 @@ p { margin: 0; }
 <header class="header">
   <div class="container header__inner">
     <a href="#" class="logo" onclick="goHome(); return false;">
-      <span class="logo__mark">V</span>
-      <span class="logo__text">Vera<em>ImporT</em></span>
+      <span class="logo__mark">S</span>
+      <span class="logo__text">Seva<em>Import</em></span>
     </a>
 
     <form class="search" id="searchForm" role="search">
@@ -978,10 +991,10 @@ p { margin: 0; }
 
 <footer class="footer">
   <div class="container footer__inner">
-    <small>© 2026 VeraImporT</small>
+    <small>© 2026 SevaImport</small>
     <div class="footer__links">
       <a href="tel:+998900000000">+998 90 000 00 00</a>
-      <a href="mailto:hello@veraimport.shop">hello@veraimport.shop</a>
+      <a href="mailto:hello@sevaimport.shop">hello@sevaimport.shop</a>
     </div>
   </div>
 </footer>
@@ -1051,9 +1064,21 @@ p { margin: 0; }
         <label class="pay"><input type="radio" name="pay" value="card" checked /><span data-i18n="co.payCard">Картой онлайн</span></label>
         <label class="pay"><input type="radio" name="pay" value="cod" /><span data-i18n="co.payCod">При получении</span></label>
       </fieldset>
+      <label class="promo">
+        <span data-i18n="co.promo">Промокод</span>
+        <div class="promo__row">
+          <input type="text" id="promoInput" autocomplete="off" data-i18n-placeholder="co.promo.ph" placeholder="Введите код" />
+          <button type="button" id="promoApplyBtn" class="btn btn--ghost btn--sm" data-i18n="co.promo.apply">Применить</button>
+        </div>
+        <small id="promoStatus" class="promo__status" hidden></small>
+      </label>
       <div class="order-summary">
         <h4 data-i18n="co.summary">Состав заказа</h4>
         <ul id="checkoutItems"></ul>
+        <div class="order-summary__discount" id="checkoutDiscountRow" hidden>
+          <span><span data-i18n="co.discount">Скидка</span> <em id="checkoutPromoLabel"></em></span>
+          <span id="checkoutDiscountValue">0</span>
+        </div>
         <div class="order-summary__total"><span data-i18n="co.total">Итого</span><strong id="checkoutTotal">0</strong></div>
       </div>
       <button type="submit" class="btn btn--primary btn--block" id="submitOrderBtn" data-i18n="co.submit">Подтвердить заказ</button>
@@ -1145,20 +1170,20 @@ const I18N = {
     'contract.min.t': 'Минимальный вывод',
     'contract.min.d': 'С накопленного баланса',
     'contract.fulfill.t': 'Хранение и упаковка',
-    'contract.fulfill.d': 'Бесплатная сборка заказов на складе VeraImporT',
+    'contract.fulfill.d': 'Бесплатная сборка заказов на складе SevaImport',
     'contract.fulfill.v': 'Бесплатно',
     'contract.support.t': 'Поддержка',
     'contract.support.d': 'Личный менеджер в Telegram',
     'contract.support.v': '24/7',
     'contract.tg': 'Обсудить договор с менеджером',
-    'contract.tgSub': 'Telegram-бот: @veraimport_bot',
+    'contract.tgSub': 'Telegram-бот: @sevaimport_bot',
     'contract.accept': 'Я ознакомился и принимаю условия публичного договора и согласен на удержание комиссии с продаж.',
     'contract.continue': 'Согласиться и продолжить',
     'contract.view': 'Договор и тарифы',
     'contract.viewBack': 'Закрыть',
 
     'seller.title': 'Стать продавцом',
-    'seller.intro': 'Откройте магазин на VeraImporT за пару минут. Это бесплатно.',
+    'seller.intro': 'Откройте магазин на SevaImport за пару минут. Это бесплатно.',
     'seller.shop': 'Название магазина',
     'seller.shopPh': 'Например, Beauty Korea',
     'seller.contact': 'Контактный телефон',
@@ -1191,6 +1216,10 @@ const I18N = {
     'co.address': 'Адрес доставки', 'co.pay': 'Способ оплаты', 'co.payCard': 'Картой онлайн',
     'co.payCod': 'При получении', 'co.summary': 'Состав заказа', 'co.total': 'Итого',
     'co.submit': 'Подтвердить заказ', 'co.note': 'Нажимая, вы соглашаетесь с обработкой данных.',
+    'co.promo': 'Промокод', 'co.promo.ph': 'Введите код', 'co.promo.apply': 'Применить',
+    'co.promo.applied': 'Промокод применён: −{pct}%', 'co.promo.invalid': 'Промокод не найден',
+    'co.promo.used': 'Этот промокод уже использован',
+    'co.discount': 'Скидка',
     'ok.title': 'Заказ оформлен!', 'ok.text': 'Мы свяжемся с вами в течение 30 минут.',
     'ok.id': '№ заказа:', 'ok.close': 'Понятно',
     'p.add': 'В корзину', 'p.added': 'В корзине',
@@ -1276,20 +1305,20 @@ const I18N = {
     'contract.min.t': 'Minimal yechib olish',
     'contract.min.d': 'To\'plangan balansdan',
     'contract.fulfill.t': 'Saqlash va o\'rash',
-    'contract.fulfill.d': 'VeraImporT omborida bepul yig\'ish',
+    'contract.fulfill.d': 'SevaImport omborida bepul yig\'ish',
     'contract.fulfill.v': 'Bepul',
     'contract.support.t': 'Qo\'llab-quvvatlash',
     'contract.support.d': 'Telegram\'da shaxsiy menejer',
     'contract.support.v': '24/7',
     'contract.tg': 'Menejer bilan muhokama qilish',
-    'contract.tgSub': 'Telegram-bot: @veraimport_bot',
+    'contract.tgSub': 'Telegram-bot: @sevaimport_bot',
     'contract.accept': 'Men ommaviy shartnoma shartlari bilan tanishdim va ularni qabul qilaman, sotuv komissiyasini ushlab qolishga roziman.',
     'contract.continue': 'Roziman va davom etaman',
     'contract.view': 'Shartnoma va tariflar',
     'contract.viewBack': 'Yopish',
 
     'seller.title': 'Sotuvchi bo\'lish',
-    'seller.intro': 'VeraImporT\'da bir necha daqiqada do\'kon oching. Bepul.',
+    'seller.intro': 'SevaImport\'da bir necha daqiqada do\'kon oching. Bepul.',
     'seller.shop': 'Do\'kon nomi',
     'seller.shopPh': 'Masalan, Beauty Korea',
     'seller.contact': 'Aloqa telefoni',
@@ -1323,6 +1352,10 @@ const I18N = {
     'co.payCard': 'Onlayn karta', 'co.payCod': 'Qabul qilishda',
     'co.summary': 'Buyurtma tarkibi', 'co.total': 'Jami',
     'co.submit': 'Buyurtmani tasdiqlash', 'co.note': 'Bosish orqali rozilik bildirasiz.',
+    'co.promo': 'Promokod', 'co.promo.ph': 'Kodni kiriting', 'co.promo.apply': 'Qo\'llash',
+    'co.promo.applied': 'Promokod qo\'llandi: −{pct}%', 'co.promo.invalid': 'Promokod topilmadi',
+    'co.promo.used': 'Bu promokod allaqachon ishlatilgan',
+    'co.discount': 'Chegirma',
     'ok.title': 'Buyurtma rasmiylashtirildi!', 'ok.text': '30 daqiqa ichida bog\'lanamiz.',
     'ok.id': 'Raqami:', 'ok.close': 'Tushunarli',
     'p.add': 'Savatga', 'p.added': 'Savatda',
@@ -1408,20 +1441,20 @@ const I18N = {
     'contract.min.t': 'Minimum withdrawal',
     'contract.min.d': 'From accumulated balance',
     'contract.fulfill.t': 'Storage & packaging',
-    'contract.fulfill.d': 'Free fulfillment at VeraImporT warehouse',
+    'contract.fulfill.d': 'Free fulfillment at SevaImport warehouse',
     'contract.fulfill.v': 'Free',
     'contract.support.t': 'Support',
     'contract.support.d': 'Personal manager on Telegram',
     'contract.support.v': '24/7',
     'contract.tg': 'Discuss the contract with a manager',
-    'contract.tgSub': 'Telegram bot: @veraimport_bot',
+    'contract.tgSub': 'Telegram bot: @sevaimport_bot',
     'contract.accept': 'I have read and accept the terms of the public contract and agree to commission deduction from sales.',
     'contract.continue': 'Accept & continue',
     'contract.view': 'Contract & rates',
     'contract.viewBack': 'Close',
 
     'seller.title': 'Become a seller',
-    'seller.intro': 'Open a shop on VeraImporT in minutes. It\'s free.',
+    'seller.intro': 'Open a shop on SevaImport in minutes. It\'s free.',
     'seller.shop': 'Shop name',
     'seller.shopPh': 'e.g. Beauty Korea',
     'seller.contact': 'Contact phone',
@@ -1455,6 +1488,10 @@ const I18N = {
     'co.payCard': 'Card online', 'co.payCod': 'Cash on delivery',
     'co.summary': 'Order summary', 'co.total': 'Total',
     'co.submit': 'Confirm order', 'co.note': 'By clicking, you agree to processing of personal data.',
+    'co.promo': 'Promo code', 'co.promo.ph': 'Enter code', 'co.promo.apply': 'Apply',
+    'co.promo.applied': 'Promo applied: −{pct}%', 'co.promo.invalid': 'Promo code not found',
+    'co.promo.used': 'This promo code has already been used',
+    'co.discount': 'Discount',
     'ok.title': 'Order placed!', 'ok.text': 'We\'ll contact you within 30 minutes.',
     'ok.id': 'Order #:', 'ok.close': 'OK',
     'p.add': 'Add to cart', 'p.added': 'In cart',
@@ -1775,7 +1812,20 @@ const Cart = {
     list.innerHTML = this.detailed().map(({ product, qty, lineTotal }) =>
       `<li><span>${productTitle(product)} × ${qty}</span><span>${I18nManager.formatPrice(lineTotal)}</span></li>`
     ).join('');
-    totalEl.textContent = I18nManager.formatPrice(this.total());
+    const subtotal = this.total();
+    const row = document.getElementById('checkoutDiscountRow');
+    const discountEl = document.getElementById('checkoutDiscountValue');
+    const labelEl = document.getElementById('checkoutPromoLabel');
+    if (activePromo) {
+      const discount = subtotal * activePromo.discount;
+      if (row) row.hidden = false;
+      if (discountEl) discountEl.textContent = '−' + I18nManager.formatPrice(discount);
+      if (labelEl) labelEl.textContent = `(${activePromo.code.toUpperCase()} −${Math.round(activePromo.discount * 100)}%)`;
+      totalEl.textContent = I18nManager.formatPrice(subtotal - discount);
+    } else {
+      if (row) row.hidden = true;
+      totalEl.textContent = I18nManager.formatPrice(subtotal);
+    }
   }
 };
 
@@ -1827,15 +1877,35 @@ function updateAddButtons() {
 
 const PAYMENT_CONFIG = {
   stripePaymentLinkUrl: '',
-  telegramBotToken: '',
-  telegramChatId: ''
+  // Orders are sent to /api/order — a Vercel Serverless Function that
+  // holds the Telegram bot token in its environment (Vercel dashboard
+  // → Settings → Environment Variables). Token is NOT in this file.
+  orderEndpoint: '/api/order'
 };
+
+// Promo codes — key in lowercase.
+// Value: number (always reusable) OR { discount, oneTimePerUser }.
+const PROMO_CODES = {
+  'snsmbxhujs30': 0.30,
+  'wellcome': { discount: 0.10, oneTimePerUser: true }
+};
+const getPromoEntry = (code) => {
+  const e = PROMO_CODES[code];
+  if (e == null) return null;
+  return typeof e === 'number' ? { discount: e, oneTimePerUser: false } : { oneTimePerUser: false, ...e };
+};
+const UsedPromos = {
+  _read() { try { return new Set(JSON.parse(localStorage.getItem('usedPromos') || '[]')); } catch { return new Set(); } },
+  has(code) { return this._read().has(code); },
+  add(code) { const s = this._read(); s.add(code); localStorage.setItem('usedPromos', JSON.stringify([...s])); }
+};
+let activePromo = null;
 
 // Contract config — change values without touching code/translations
 const CONTRACT_CONFIG = {
   commissionPct: 8,             // % с продаж
   minPayoutUzs: 600000,         // сум (база — UZS)
-  telegramBotUrl: 'https://t.me/veraimport_bot'  // ← поменять на свой бот
+  telegramBotUrl: 'https://t.me/sevaimport_bot'  // ← поменять на свой бот
 };
 
 function getMinPayout() {
@@ -2703,6 +2773,40 @@ function initCheckoutModal() {
     closeDrawer(document.getElementById('cartDrawer'));
   });
 
+  const promoInput = document.getElementById('promoInput');
+  const promoStatus = document.getElementById('promoStatus');
+  const promoBtn = document.getElementById('promoApplyBtn');
+  const setPromoStatus = (text, kind) => {
+    promoStatus.textContent = text;
+    promoStatus.className = 'promo__status promo__status--' + kind;
+    promoStatus.hidden = !text;
+  };
+  const applyPromo = () => {
+    const raw = (promoInput.value || '').trim().toLowerCase();
+    if (!raw) {
+      activePromo = null;
+      setPromoStatus('', '');
+      Cart.renderCheckoutSummary();
+      return;
+    }
+    const entry = getPromoEntry(raw);
+    if (!entry) {
+      activePromo = null;
+      setPromoStatus(I18nManager.get('co.promo.invalid'), 'err');
+    } else if (entry.oneTimePerUser && UsedPromos.has(raw)) {
+      activePromo = null;
+      setPromoStatus(I18nManager.get('co.promo.used'), 'err');
+    } else {
+      activePromo = { code: raw, discount: entry.discount, oneTimePerUser: entry.oneTimePerUser };
+      setPromoStatus(I18nManager.get('co.promo.applied').replace('{pct}', Math.round(entry.discount * 100)), 'ok');
+    }
+    Cart.renderCheckoutSummary();
+  };
+  promoBtn.addEventListener('click', applyPromo);
+  promoInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); applyPromo(); }
+  });
+
   document.querySelectorAll('[data-close-modal]').forEach(el => {
     el.addEventListener('click', () => {
       el.closest('.modal').classList.remove('is-open');
@@ -2716,6 +2820,8 @@ function initCheckoutModal() {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(form));
     const orderId = 'VI-' + Date.now().toString(36).toUpperCase();
+    const subtotal = Cart.total();
+    const discountAmount = activePromo ? subtotal * activePromo.discount : 0;
     const order = {
       id: orderId, customer: data,
       items: Cart.detailed().map(({ product, qty, lineTotal }) => ({
@@ -2723,7 +2829,11 @@ function initCheckoutModal() {
         title: productTitle(product),
         qty, price: getPrice(product), lineTotal
       })),
-      total: Cart.total(), currency: I18nManager.get('cur'),
+      subtotal,
+      discount: discountAmount,
+      promo: activePromo ? { code: activePromo.code.toUpperCase(), pct: Math.round(activePromo.discount * 100) } : null,
+      total: subtotal - discountAmount,
+      currency: I18nManager.get('cur'),
       status: 'accepted',
       createdAt: new Date().toISOString()
     };
@@ -2744,6 +2854,9 @@ function initCheckoutModal() {
       openModal(success);
       Cart.clear();
       form.reset();
+      if (activePromo && activePromo.oneTimePerUser) UsedPromos.add(activePromo.code);
+      activePromo = null;
+      setPromoStatus('', '');
     } catch (err) { console.error(err); toast('Error', 'error'); }
     finally { btn.disabled = false; btn.textContent = orig; }
   });
@@ -2756,25 +2869,21 @@ function openModal(m) {
 }
 
 async function sendOrderToTelegram(order) {
-  const { telegramBotToken, telegramChatId } = PAYMENT_CONFIG;
-  if (!telegramBotToken || !telegramChatId) return;
-  const lines = [
-    `🛍 *Заказ ${order.id}*`,
-    `*Клиент:* ${order.customer.name}`,
-    `*Телефон:* ${order.customer.phone}`,
-    `*Email:* ${order.customer.email}`,
-    `*Адрес:* ${order.customer.city}, ${order.customer.address}`,
-    `*Оплата:* ${order.customer.pay === 'card' ? 'Карта' : 'При получении'}`,
-    '',
-    ...order.items.map(i => `• ${i.title} × ${i.qty} = ${i.lineTotal} ${order.currency}`),
-    '',
-    `*Итого:* ${order.total} ${order.currency}`
-  ].join('\n');
-  await fetch(`https://api.telegram.org/bot${telegramBotToken}/sendMessage`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ chat_id: telegramChatId, text: lines, parse_mode: 'Markdown' })
-  });
+  const endpoint = PAYMENT_CONFIG.orderEndpoint;
+  if (!endpoint) return;
+  try {
+    const r = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(order)
+    });
+    if (!r.ok) {
+      const body = await r.json().catch(() => ({}));
+      console.warn('Order endpoint error', r.status, body);
+    }
+  } catch (e) {
+    console.warn('Order endpoint failed', e);
+  }
 }
 </script>
 </body>

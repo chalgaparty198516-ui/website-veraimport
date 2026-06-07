@@ -9,3 +9,8 @@ Thumbs.db
 
 # Claude Code
 .claude/
+
+# Local env / secrets
+.env
+.env.local
+.vercel

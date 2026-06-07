@@ -1,4 +1,4 @@
-# VeraImporT
+# SevaImport
 
 Одностраничный маркетплейс косметики и средств по уходу за кожей. Без сборки и зависимостей — всё в одном файле `index.html` (HTML + CSS + JS + i18n).
 
@@ -59,15 +59,23 @@ const PAYMENT_CONFIG = {
 const CONTRACT_CONFIG = {
   commissionPct: 8,                              // комиссия с продаж
   minPayoutUzs: 600000,                          // минимальный вывод
-  telegramBotUrl: 'https://t.me/veraimport_bot'  // бот для связи с продавцами
+  telegramBotUrl: 'https://t.me/sevaimport_bot'  // бот для связи с продавцами
 };
 ```
 
-### Telegram-бот для заказов (бесплатно, без бэкенда)
+### Telegram-бот для заказов (через Vercel Serverless Function)
+
+Заказы шлёт фронт на `/api/order` — это Vercel-функция [api/order.js](api/order.js). Токен бота лежит в env-переменных Vercel, **в коде его нет**.
 
 1. `@BotFather` в Telegram → `/newbot` → получите токен.
-2. Напишите боту, затем `@userinfobot` → ваш chat id.
-3. Вставьте оба значения в `PAYMENT_CONFIG`. Заказы будут падать вам в Telegram.
+2. Напишите боту что-нибудь, затем `@userinfobot` → ваш chat id.
+3. Vercel → ваш проект → **Settings → Environment Variables** → добавьте:
+   - `TELEGRAM_BOT_TOKEN` = токен от BotFather
+   - `TELEGRAM_CHAT_ID` = ваш chat id
+   - (опционально) `ALLOWED_ORIGIN` = `https://имя-проекта.vercel.app` — чтобы функцию могли дёргать только с вашего домена.
+4. Redeploy (или просто запушьте любой коммит — Vercel пересоберёт).
+
+Локально функция не запускается (Python-сервер раздаёт только статику); тестировать `/api/order` нужно либо через `vercel dev`, либо после деплоя.
 
 ### Stripe Payment Link
 
